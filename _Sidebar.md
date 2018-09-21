@@ -11,7 +11,6 @@
   - [SQLTuning](https://github.com/hhyo/archer/wiki/使用说明#sqltuning)
   - [Binlog2SQL](https://github.com/hhyo/archer/wiki/使用说明#binlog2sql)
   - [SchemaSync](https://github.com/hhyo/archer/wiki/使用说明#schemasync)
-  - [阿里云RDS管理](https://github.com/hhyo/archer/wiki/使用说明#阿里云rds管理)
   - [集成LDAP](https://github.com/hhyo/archer/wiki/使用说明#集成ldap)
   - [阿里云RDS管理](https://github.com/hhyo/archer/wiki/使用说明#阿里云rds管理)
 - [FAQ](FAQ)
