@@ -14,4 +14,5 @@
   - [Themis](https://github.com/hhyo/archer/wiki/使用说明#themis)
   - [LDAP](https://github.com/hhyo/archer/wiki/使用说明#集成ldap)
   - [RDS管理](https://github.com/hhyo/archer/wiki/使用说明#阿里云rds管理)
+- [配置项说明](配置项说明)
 - [FAQ](FAQ)
