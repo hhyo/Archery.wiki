@@ -1,7 +1,7 @@
 ## 部分问题解决办法
 ### 错误日志地址
 ```
-/tmp/archer.log
+/downloads/log/archery.log
 ```
 
 ### 页面样式显示异常
@@ -12,14 +12,14 @@
 
         ```
         location /static {
-                      alias /archer/static; #此处指向settings.py配置项STATIC_ROOT目录的绝对路径，用于nginx收集静态资源，一般默认为archer按照目录下的static目录
+                      alias /archery/static; #此处指向settings.py配置项STATIC_ROOT目录的绝对路径，用于nginx收集静态资源，一般默认为archery按照目录下的static目录
                     }
         ```
 ### 无法登录（确认用户名和密码正确）
 - 检查用户is_active字段是否为1
 ### SQL上线相关
 - 实例不显示数据库
-    1. archer会默认过滤一些系统和测试数据库，过滤列表为`'information_schema', 'performance_schema', 'mysql', 'test', 'sys'`
+    1. archery会默认过滤一些系统和测试数据库，过滤列表为`'information_schema', 'performance_schema', 'mysql', 'test', 'sys'`
 ### 检测SQL报错的几种情况
 #### The backup dbname is too long
 - 主库配置的连接信息过长，Inception生成备份时需要依靠连接信息创建备份数据库，可使用ip或者cname别名缩短连接名信息
@@ -37,8 +37,8 @@
     GRANT SELECT, INSERT, CREATE ON *.* TO 'inception_bak'
     — inception审核用户（主库配置用户，如果要使用会话管理需要赋予SUPER权限，如果需要使用OSC，请额外配置权限）
     GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER,REPLICATION CLIENT,REPLICATION SLAVE ON *.* TO 'inception'
-    — archer在线查询用户（从库配置用户）
-    GRANT SELECT ON *.* TO 'archer_read'
+    — archery在线查询用户（从库配置用户）
+    GRANT SELECT ON *.* TO 'archery_read'
     ```
 - 检查binlog格式，需要为ROW，binlog_row_image为FULL
 - 检查DML的表是否存在主键
