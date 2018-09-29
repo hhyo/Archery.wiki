@@ -3,7 +3,7 @@
 介绍
 ============
 项目基于[archer](https://github.com/jly8866/archer)，不定期更新，有问题请提交issues
-- [文档](https://github.com/hhyo/archer/wiki)
+- [文档](https://github.com/hhyo/archery/wiki)
 - [release版本](https://github.com/hhyo/archery/releases/)
 
 快速开始
@@ -91,7 +91,7 @@ docker logs archery
 
 手动安装
 ===============
-[部署说明](https://github.com/hhyo/archer/wiki/%E9%83%A8%E7%BD%B2)
+[部署说明](https://github.com/hhyo/archery/wiki/%E9%83%A8%E7%BD%B2)
 
 依赖或引用项目
 ===============
