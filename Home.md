@@ -67,7 +67,7 @@ services:
     ports:
       - "9123:9123"
     volumes:
-      - "./archery/settings.py:/opt/archery/archer/settings.py"
+      - "./archery/settings.py:/opt/archery/archery/settings.py"
       - "./archery/downloads:/opt/archery/downloads"
     command: ["bash","/opt/archery/src/docker/startup.sh"]
     environment:
