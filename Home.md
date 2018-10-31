@@ -107,4 +107,5 @@ docker logs archery
 - [binlog2sql](https://github.com/danfengcao/binlog2sql)
 - [aquila_v2](https://github.com/thinkdb/aquila_v2)
 - [SQLAdvisor](https://github.com/Meituan-Dianping/SQLAdvisor)
+- [SOAR](https://github.com/XiaoMi/soar)
 - [SchemaSync](https://github.com/seanlook/SchemaSync)
