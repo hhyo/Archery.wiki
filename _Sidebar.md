@@ -9,6 +9,7 @@
   - [SlowQuery](https://github.com/hhyo/archery/wiki/使用说明#slowquery)
   - [SQLAdvisor](https://github.com/hhyo/archery/wiki/使用说明#sqladvisor)
   - [SQLTuning](https://github.com/hhyo/archery/wiki/使用说明#sqltuning)
+  - [SOAR](https://github.com/hhyo/archery/wiki/使用说明#soar)
   - [Binlog2SQL](https://github.com/hhyo/archery/wiki/使用说明#binlog2sql)
   - [SchemaSync](https://github.com/hhyo/archery/wiki/使用说明#schemasync)
   - [Themis](https://github.com/hhyo/archery/wiki/使用说明#themis)
