@@ -2,6 +2,7 @@
 ### 错误日志地址
 ```
 /downloads/log/archery.log
+docker logs archery
 ```
 
 ### 页面样式显示异常
@@ -40,9 +41,10 @@
     — archery在线查询用户（从库配置用户）
     GRANT SELECT ON *.* TO 'archery_read'
     ```
-- 检查binlog格式，需要为ROW，binlog_row_image为FULL
+- 检查binlog是否开启，并且格式需要为ROW，binlog_row_image为FULL
 - 检查DML的表是否存在主键
 - 检查语句是否有影响数据
+- 检查备份库是否开启autocommit
 ### 在线查询报错
 - 语句包含mysql关键字，可关闭inception的关键字检测
 - 提示语和inception相关，可关闭QUERY_CHECK校验
@@ -52,5 +54,5 @@
 - 检查脱敏规则的正则表达式是否可以匹配到数据，无法匹配的会返回原结果
 - 检查是否关闭了QUERY_CHECK参数，导致inception无法解析的语句未脱敏直接返回结果
 ### 慢日志不显示
-- 检查脚本内的配置，hostname和主库配置表中的内容是否保持一致
-- 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和主库配置的host:port一致
+- 检查脚本内的配置，hostname和实例配置表中的内容是否保持一致
+- 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和实例配置的host:port一致
