@@ -45,6 +45,7 @@ docker logs archery
 - 检查DML的表是否存在主键
 - 检查语句是否有影响数据
 - 检查备份库是否开启autocommit
+- 关联更新不会生成备份
 ### 在线查询报错
 - 语句包含mysql关键字，可关闭inception的关键字检测
 - 提示语和inception相关，可关闭QUERY_CHECK校验
