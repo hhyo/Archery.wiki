@@ -5,6 +5,7 @@
   - [资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
   - [权限组](https://github.com/hhyo/archery/wiki/使用说明#权限组)
   - [工作流](https://github.com/hhyo/archery/wiki/使用说明#工作流)
+  - [消息通知](https://github.com/hhyo/archery/wiki/使用说明#消息通知)
   - [SQL审核](https://github.com/hhyo/archery/wiki/使用说明#sql审核)
   - [SQL查询](https://github.com/hhyo/archery/wiki/使用说明#sql查询)
   - [SlowQuery](https://github.com/hhyo/archery/wiki/使用说明#slowquery)
