@@ -1,63 +1,36 @@
-[![Build Status](https://travis-ci.org/hhyo/archery.svg?branch=master)](https://travis-ci.org/hhyo/archery)
-
-介绍
+功能说明
 ============
-项目基于[archer](https://github.com/jly8866/archer)，有问题请提交issue
-- [文档](https://github.com/hhyo/archery/wiki)
-- [release版本](https://github.com/hhyo/archery/releases/)
+项目基于[archer](https://github.com/jly8866/archer)，优化了工作流、权限、项目、配置管理等系列模块，并增加部分实用功能
+## 资源（项目）组管理 
+支持自定义资源组，管理资源组和关联对象，资源组成员之间审批流程、实例配置、消息通知等资源隔离
+## 权限（角色）组管理
+权限可以分配给用户，也可以分配给权限组，支持对大多数资源访问进行限制
+## 工作流   
+工作流审批流程支持多层级多用户，并且隔离资源组，不同资源组不同的工单类型可以配置不同的审批层级
+## 配置管理  
+系统配置项、工作流审批流程可在前端页面动态修改，无需重启服务实时生效
+## 实例管理
+* 会话管理，支持查看和批量终止会话
+* 用户管理，支持管理实例用户，目前仅支持查看
+* Binlog2SQL，将Binlog2SQL模块可视化，从MySQL binlog解析出你要的SQL。
+* SchemaSync，对比不同数据库的Schema信息，输出修改语句和回滚语句，SchemaSync不仅限于表结构，它可以处理的对象还有：视图、事件、存储过程、函数、触发器、外键。
+## SQL审核
+#### SQL工单自动审批 
+* 支持正则判断工单是否需要人工审批，开启自动审批后，不在正则范围内的SQL语句无需审批，系统自动审核
+* 自主控制SQL是否自动驳回，可自主配置对inception审核驳回的场景，支持警告驳回和异常驳回  
+#### 跳过inception执行工单  
+* 对于inception不支持的语法，如子查询更新，可以跳过inception直接执行，但目前无法生成回滚语句   
+#### 快速上线其他实例  
+* 在工单详情可快速提交相同SQL内容到其他实例，可适用于test>beta>ga等多套环境维护的需求  
+## SQL查询
+#### 授权管理
+* 工作流控制SQL查询授权，支持库表级别的权限限制，以及授权时间，查询结果集的限制
+* 支持部分语句的动态查询脱敏（有限的功能）
+* 支持前台管理用户权限，对用户权限进行修改和维护
+#### 页面体验
+* 库、表、字段补全提示
+* 多结果级展示
+* 表结构查看
+## 消息通知
+## 可视化
 
-快速开始
-===============
-### 系统体验
-[在线体验](http://13.251.244.118/) 
-  
-|  权限组 | 账号 | 密码 |
-| --- | --- | --- |
-|  管理员| archer | archer |
-|  工程师| engineer | archer |
-|  DBA| dba | archer |
-
-### Docker
-archery镜像：https://dev.aliyun.com/detail.html?spm=5176.1972343.2.2.58c75aaa3iK1Sb&repoId=244140    
-inception镜像: https://dev.aliyun.com/detail.html?spm=5176.1972343.2.12.7b475aaaLiCfMf&repoId=142093
-
-#### 准备构建配置
-具体可参考：https://github.com/hhyo/archery/raw/master/src/docker/install.zip
-
-#### 启动
-
-```bash
-#启动
-docker-compose -f docker-compose.yml up -d
-
-#表结构初始化
-docker exec -ti archery /bin/bash
-cd /opt/archery
-source /opt/venv4archery/bin/activate
-python3 manage.py makemigrations sql  
-python3 manage.py migrate 
-
-#创建管理用户
-python3 manage.py createsuperuser
-
-#日志查看和问题排查
-docker logs archery
-```
-
-#### 访问
-http://127.0.0.1:9123/
-
-手动安装
-===============
-[部署说明](https://github.com/hhyo/archery/wiki/%E9%83%A8%E7%BD%B2)
-
-依赖或引用项目
-===============
-- [archer](https://github.com/jly8866/archer)
-- [inception](https://github.com/hhyo/inception)
-- [Themis](https://github.com/CreditEaseDBA/Themis)
-- [binlog2sql](https://github.com/danfengcao/binlog2sql)
-- [SQLAdvisor](https://github.com/Meituan-Dianping/SQLAdvisor)
-- [SOAR](https://github.com/XiaoMi/soar)
-- [SchemaSync](https://github.com/seanlook/SchemaSync)
-- [aquila_v2](https://github.com/thinkdb/aquila_v2)
