@@ -1,6 +1,5 @@
 - [Home](Home)
 - [部署](部署)
-- [功能说明](功能说明)
 - [使用说明](使用说明)
   - [资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
   - [权限组](https://github.com/hhyo/archery/wiki/使用说明#权限组)
