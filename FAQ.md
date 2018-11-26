@@ -1,4 +1,4 @@
-## 部分问题解决办法
+## FAQ
 ### 错误日志地址
 ```
 /downloads/log/archery.log
