@@ -69,6 +69,54 @@ inception无法连接备份库
 - 语句包含mysql关键字，可关闭inception的关键字检测，具体设置参考[Inception所支持的参数变量](https://inception-document.readthedocs.io/zh_CN/latest/variables/)
 - 提示语和inception相关，在了解风险的情况下可关闭QUERY_CHECK校验
 
+### 脱敏字段添加过于繁琐
+可参考下面的脚本，定时运行即可
+```bash
+DIR="$( cd "$( dirname "$0"  )" && pwd  )"
+cd $DIR
+archery_host=127.0.0.1
+archery_port=3306 
+archery_user=
+archery_db=archery
+archery_pw=
+
+# 获取archery所有slave实例信息
+mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db -N -e "select 
+instance_name,host,port 
+from sql_instance  where type='slave';">instances.list
+
+# 获取脱敏字段信息
+cat instances.list|while read instance_name host port 
+do 
+mysql -h$host -P$port -u$user -p$pw -N -e "
+SELECT
+  CASE WHEN COLUMN_NAME LIKE '%phone%'
+ THEN 1
+  WHEN COLUMN_NAME LIKE '%mobile%'
+ THEN 1
+ WHEN COLUMN_NAME LIKE '%id_number%'
+ THEN 3
+ WHEN COLUMN_NAME LIKE '%mail%'
+ THEN 5
+ END AS rule_type,
+  1 AS active,
+  '$instance_name' instance_name,
+  TABLE_SCHEMA table_schema,
+  TABLE_NAME table_name,
+  COLUMN_NAME column_name,
+  COLUMN_COMMENT column_comment
+FROM information_schema.COLUMNS
+WHERE (COLUMN_NAME LIKE '%phone%' OR COLUMN_NAME LIKE '%mobile%' OR COLUMN_NAME LIKE '%id_number%' OR COLUMN_NAME LIKE '%mail%' )
+AND TABLE_SCHEMA NOT IN ('information_schema', 'performance_schema', 'mysql', 'test', 'sys') 
+AND TABLE_NAME NOT LIKE 'tmp%';">$instance_name.txt
+
+# 更新表数据
+mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db -N -e "truncate table data_masking_columns;load data local infile '$instance_name.txt' replace into table data_masking_columns fields terminated by '\t' ( rule_type,active,instance_name,table_schema,table_name,column_name,column_comment);"
+
+done
+
+```
+
 ### 脱敏查询规则未生效
 - 检查是否开启了脱敏配置
 - 检查脱敏字段是否命中（是否区分大小写，实例名称和从库名称是否一致）
