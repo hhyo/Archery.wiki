@@ -14,7 +14,9 @@ SQL上线仅支持DML\DDL语句，查询请使用在线查询模块
 #### 实例不显示数据库
 archery会默认过滤一些系统和测试数据库，过滤列表为`'information_schema', 'performance_schema', 'mysql', 'test', 'sys'`
 #### 工单状态一直执行中
-登录inception，使用`inception get processlist;`确认语句执行状态
+1. 登录inception，使用`inception get processlist;`确认语句执行状态
+2. 查看日志是否有执行报错的信息，目前执行报错不会修改状态工单为执行异常，会在后续调整
+3. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks是否有失败记录，如果错误信息为`'<' not supported between instances of 'NoneType' and 'int' : `，则使用的inception版本不正确，推荐使用项目推荐版本，或者是按照下面的修改方式修改MySQLdb信息
 
 ### 检测SQL报错的几种情况
 #### Must start as begin statement
