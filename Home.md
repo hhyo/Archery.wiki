@@ -1,23 +1,7 @@
 Archery
 ============
-- [Home](Home)
 - [部署](部署)
 - [使用说明](使用说明)
-  - [资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
-  - [权限组](https://github.com/hhyo/archery/wiki/使用说明#权限组)
-  - [工作流](https://github.com/hhyo/archery/wiki/使用说明#工作流)
-  - [消息通知](https://github.com/hhyo/archery/wiki/使用说明#消息通知)
-  - [SQL审核](https://github.com/hhyo/archery/wiki/使用说明#sql审核)
-  - [SQL查询](https://github.com/hhyo/archery/wiki/使用说明#sql查询)
-  - [SlowQuery](https://github.com/hhyo/archery/wiki/使用说明#slowquery)
-  - [SQLAdvisor](https://github.com/hhyo/archery/wiki/使用说明#sqladvisor)
-  - [SQLTuning](https://github.com/hhyo/archery/wiki/使用说明#sqltuning)
-  - [SOAR](https://github.com/hhyo/archery/wiki/使用说明#soar)
-  - [Binlog2SQL](https://github.com/hhyo/archery/wiki/使用说明#binlog2sql)
-  - [SchemaSync](https://github.com/hhyo/archery/wiki/使用说明#schemasync)
-  - [Themis](https://github.com/hhyo/archery/wiki/使用说明#themis)
-  - [LDAP](https://github.com/hhyo/archery/wiki/使用说明#集成ldap)
-  - [RDS管理](https://github.com/hhyo/archery/wiki/使用说明#阿里云rds管理)
 - [配置项说明](配置项说明)
 - [FAQ](FAQ)
 ## 资源（项目）组管理 
