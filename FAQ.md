@@ -87,6 +87,9 @@ mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db 
 instance_name,host,port 
 from sql_instance  where type='slave';">instances.list
 
+# 清空表
+mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db -N -e "truncate table data_masking_columns;"
+
 # 获取脱敏字段信息
 cat instances.list|while read instance_name host port 
 do 
@@ -113,7 +116,7 @@ AND TABLE_SCHEMA NOT IN ('information_schema', 'performance_schema', 'mysql', 't
 AND TABLE_NAME NOT LIKE 'tmp%';">$instance_name.txt
 
 # 更新表数据
-mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db -N -e "truncate table data_masking_columns;load data local infile '$instance_name.txt' replace into table data_masking_columns fields terminated by '\t' ( rule_type,active,instance_name,table_schema,table_name,column_name,column_comment);"
+mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db -N -e "load data local infile '$instance_name.txt' replace into table data_masking_columns fields terminated by '\t' ( rule_type,active,instance_name,table_schema,table_name,column_name,column_comment);"
 
 done
 
