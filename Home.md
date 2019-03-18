@@ -17,95 +17,51 @@
 
 介绍
 ============
-archery是[archer](https://github.com/jly8866/archer)的一个分支项目，对部分模块进行了优化，新增数据库审核、binlog解析、表结构同步、实例用户管理等功能。同时针对多类型数据库(MsSQL/PostgreSQL/Redis)的支持也在不断完善中。不定期更新，请通过[Issues](https://github.com/hhyo/archery/issues)沟通反馈
-
-开发计划
-==============
-https://github.com/hhyo/archery/projects   
+archery的定位是SQL审核查询平台，同时附加部分简易的日常DB运维功能，不涉及主机、备份管理等
 
 快速开始
 ===============
-### 系统体验
-[在线体验](http://139.199.0.191/) 
-  
-| 账号 | 密码 |
-| --- | --- |
-| archer | archer |
+### 部署
+- [Docker部署（推荐）](https://github.com/hhyo/archery/wiki/部署#docker部署)
+- [手动部署](https://github.com/hhyo/archery/wiki/部署#手动部署)
 
-### Docker
-archery镜像：https://hub.docker.com/r/hhyo/archery    
-inception镜像: https://hub.docker.com/r/hhyo/inception
-#### 准备运行配置
-具体可参考：https://github.com/hhyo/archery/raw/master/src/docker/install.zip
+### 修改配置项
+- [配置项说明](配置项说明)
 
-#### 启动
+### 基础设置
+##### 添加实例
+实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL(仅支持查询)，主库用于SQL上线审核执行，从库用于SQL查询。
+![-w1336](images/15529192079184.jpg)
+##### 添加资源组
+资源组是一堆资源对象的集合，与用户关联后用来隔离资源访问权限，详细说明：[资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
 
-```bash
-#启动
-docker-compose -f docker-compose.yml up -d
+![-w1340](images/15529189518269.jpg)
+![-w1312](images/15529190652776.jpg)
+##### 资源组关联用户/实例
+用户必须关联资源组才能访问资源组内的实例资源
+![-w1340](images/15529191190913.jpg)
+![-w1334](images/15529191438684.jpg)
+##### 添加权限组
+权限组是一堆权限的集合，类似于角色的概念，工作流的审批配置就是配置的权限组。详细说明：[权限组](https://github.com/hhyo/archery/wiki/使用说明#权限组)
+![-w1343](images/15529197314816.jpg)
+- 权限组可以按照角色来创建，比如DBA、工程师、主程，可自由分配提交、审核、执行、会话管理等权限。
+- 仅[sql|permission]开头的权限是控制业务操作的权限，其他都是控制Django管理后台的权限
 
-#表结构初始化
-docker exec -ti archery /bin/bash
-cd /opt/archery
-source /opt/venv4archery/bin/activate
-python3 manage.py makemigrations sql  
-python3 manage.py migrate 
+![-w1332](images/15529197679761.jpg)
+##### 用户关联权限组/权限
+用户所拥有的权限=用户所在权限组的权限+给用户单独分配的权限
+![-w1173](images/15529204329135.jpg)
 
-#编译翻译文件
-python3 manage.py compilemessages
+##### 设置工单上线和查询的审批流程
+项目提供简单的多级审批流配置，审批流程和资源组以及审批类型相关，不同资源组和审批类型可以配置不同的审批流程，审批流程配置的是权限组，可避免审批人单点的问题，详细说明：[工作流](https://github.com/hhyo/archery/wiki/使用说明#工作流)
+![-w1335](images/15529205213863.jpg)
+##### 设置默认资源组和默认权限组
+可配置部分基础权限和实例，设置默认资源组和默认权限组，新用户第一次登录时会自动关联，可避免用户登录后出现403（未授权）
 
-#创建管理用户
-python3 manage.py createsuperuser
-
-#日志查看和问题排查
-docker logs archery
-/downloads/log/archery.log
-```
-
-#### 访问
-http://127.0.0.1:9123/
-
-手动安装
+贡献代码
 ===============
-[部署说明](https://github.com/hhyo/archery/wiki/%E9%83%A8%E7%BD%B2)
-
-依赖清单
+开发计划：https://github.com/hhyo/archery/projects   
+如果你有兴趣一起维护此项目，可查看上面的开发计划，并且在对应issues中留言，当然也可以提交不在计划列表中功能，我们将为你提供有限的、必要的支持（开发环境搭建、 PyCharm Open Source License）等，期待你的加入
+问题反馈
 ===============
-### 框架
-- [Django](https://github.com/django/django)
-- [Bootstrap](https://github.com/twbs/bootstrap)
-- [jQuery](https://github.com/jquery/jquery)
-### 前端组件
-- 菜单栏 [metisMenu](https://github.com/onokumus/metismenu)
-- 主题 [sb-admin-2](https://github.com/BlackrockDigital/startbootstrap-sb-admin-2)
-- 编辑器 [ace](https://github.com/ajaxorg/ace)
-- SQL美化 [sql-formatter](https://github.com/zeroturnaround/sql-formatter)
-- 表格  [bootstrap-table](https://github.com/wenzhixin/bootstrap-table)
-- 下拉菜单 [bootstrap-select](https://github.com/snapappointments/bootstrap-select)
-- 文件上传 [bootstrap-fileinput](https://github.com/kartik-v/bootstrap-fileinput)
-- 时间选择  [bootstrap-datetimepicker](https://github.com/Eonasdan/bootstrap-datetimepicker)
-- 日期选择  [daterangepicker](https://github.com/dangrossman/daterangepicker)
-- 开关  [bootstrap-switch](https://github.com/Bttstrp/bootstrap-switch)
-- Markdown展示  [marked](https://github.com/markedjs/marked)
-### 服务端
-- 队列任务 [django-q](https://github.com/Koed00/django-q)
-- SQL解析/切分/类型判断 [sqlparse](https://github.com/andialbrecht/sqlparse)
-- Binlog解析/回滚 [python-mysql-replication](https://github.com/noplay/python-mysql-replication)
-- LDAP [django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)
-- 序列化 [simplejson](https://github.com/simplejson/simplejson)
-### 功能依赖
-- 可视化 [pyecharts](https://github.com/pyecharts/pyecharts)
-- MySQL审核/语法树解析 [inception](https://github.com/hhyo/inception)
-- 数据库审核 [Themis](https://github.com/CreditEaseDBA/Themis)
-- MySQL索引优化 [SQLAdvisor](https://github.com/Meituan-Dianping/SQLAdvisor)
-- SQL优化/压缩 [SOAR](https://github.com/XiaoMi/soar)
-- Binlog2SQL [binlog2sql](https://github.com/danfengcao/binlog2sql)
-- 表结构同步 [SchemaSync](https://github.com/hhyo/SchemaSync)
-- 慢日志解析展示 [pt-query-digest](https://www.percona.com/doc/percona-toolkit/3.0/pt-query-digest.html)|[aquila_v2](https://github.com/thinkdb/aquila_v2)
-- 大表DDL [gh-ost](https://github.com/github/gh-ost)|[pt-online-schema-change](https://www.percona.com/doc/percona-toolkit/3.0/pt-online-schema-change.html)
-- MyBatis XML解析 [mybatis-mapper2sql](https://github.com/hhyo/mybatis-mapper2sql)
-- RDS管理 [aliyun-openapi-python-sdk](https://github.com/aliyun/aliyun-openapi-python-sdk)
-
-贡献者
-===============
-[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/0)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/0)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/1)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/1)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/2)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/2)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/3)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/3)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/4)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/4)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/5)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/5)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/6)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/6)[![](https://sourcerer.io/fame/hhyo/hhyo/archery/images/7)](https://sourcerer.io/fame/hhyo/hhyo/archery/links/7)
+[Issues](https://github.com/hhyo/archery/issues)是本项目所推崇的沟通渠道，如果在使用过程中遇到问题，请先查阅文档，如果仍无法解决，请查看相关日志，保存截图信息，给我们提交[Issues](https://github.com/hhyo/archery/issues)，请按照模板提供相关信息，否则可能会被直接关闭，感谢支持
