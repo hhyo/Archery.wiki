@@ -2,7 +2,6 @@
 
 # <a href="http://139.199.0.191/" target="_blank" rel="noopener noreferrer">Archery</a> 
 
-[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/dba-archery/community)
 [![Build Status](https://travis-ci.org/hhyo/archery.svg?branch=master)](https://travis-ci.org/hhyo/archery)
 [![Release](https://img.shields.io/github/release/hhyo/archery.svg)](https://github.com/hhyo/archery/releases/)
 [![codecov](https://codecov.io/gh/hhyo/archery/branch/master/graph/badge.svg)](https://codecov.io/gh/hhyo/archery)
@@ -17,7 +16,7 @@
 
 介绍
 ============
-archery的定位是SQL审核查询平台，同时附加部分简易的日常DB运维功能，不涉及主机、备份管理等
+archery的定位是SQL审核查询平台，同时附加部分简易的日常DB运维功能，不涉及主机、备份管理
 
 快速开始
 ===============
@@ -62,6 +61,7 @@ archery的定位是SQL审核查询平台，同时附加部分简易的日常DB�
 ===============
 开发计划：https://github.com/hhyo/archery/projects   
 如果你有兴趣一起维护此项目，可查看上面的开发计划，并且在对应issues中留言，当然也可以提交不在计划列表中功能，我们将为你提供有限的、必要的支持（开发环境搭建、 PyCharm Open Source License）等，期待你的加入
+
 问题反馈
 ===============
 [Issues](https://github.com/hhyo/archery/issues)是本项目所推崇的沟通渠道，如果在使用过程中遇到问题，请先查阅文档，如果仍无法解决，请查看相关日志，保存截图信息，给我们提交[Issues](https://github.com/hhyo/archery/issues)，请按照模板提供相关信息，否则可能会被直接关闭，感谢支持
