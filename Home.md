@@ -2,7 +2,7 @@
 
 # <a href="http://139.199.0.191/" target="_blank" rel="noopener noreferrer">Archery</a> 
 
-[![Build Status](https://travis-ci.org/hhyo/archery.svg?branch=master)](https://travis-ci.org/hhyo/archery)
+[![Build Status](https://travis-ci.org/hhyo/Archery.svg?branch=master)](https://travis-ci.org/hhyo/Archery)
 [![Release](https://img.shields.io/github/release/hhyo/archery.svg)](https://github.com/hhyo/archery/releases/)
 [![codecov](https://codecov.io/gh/hhyo/archery/branch/master/graph/badge.svg)](https://codecov.io/gh/hhyo/archery)
 [![version](https://img.shields.io/badge/python-3.6.5-blue.svg)](https://www.python.org/downloads/release/python-365/)
@@ -16,7 +16,7 @@
 
 介绍
 ============
-Archery的定位是SQL审核查询平台，同时附加部分简易的日常DB运维功能，不涉及主机、备份管理
+Archery是archer的一个分支项目，定位于SQL审核查询平台，同时附加部分简易的日常DB运维功能，不涉及主机、备份管理。针对多类型数据库(MsSQL/PostgreSQL/Redis)的支持也不断完善中。不定期更新，请通过Issues沟通反馈
 
 快速开始
 ===============
@@ -59,9 +59,8 @@ Archery的定位是SQL审核查询平台，同时附加部分简易的日常DB�
 
 贡献代码
 ===============
-开发计划：https://github.com/hhyo/archery/projects   
-如果你有兴趣一起维护此项目，可查看上面的开发计划以及主页的依赖清单，并且在对应issues中留言，当然也可以提交不在计划列表中功能，我们将为你提供有限的、必要的支持（开发环境搭建、模块接入支持、PyCharm Open Source License）等，期待你的加入
+如果你有兴趣一起维护此项目，可查阅主页的开发计划以及依赖清单，并且在对应issues中留言，也可以提交不在计划列表中功能，我们将为你提供有限的支持（开发环境搭建、模块接入支持、PyCharm Open Source License）等，期待你的加入
 
 问题反馈
 ===============
-[Issues](https://github.com/hhyo/archery/issues)是本项目所推崇的沟通渠道，如果在使用过程中遇到问题，请先查阅文档，如果仍无法解决，请查看相关日志，保存截图信息，给我们提交[Issues](https://github.com/hhyo/archery/issues)，请按照模板提供相关信息，否则可能会被直接关闭，感谢理解
+[Issues](https://github.com/hhyo/archery/issues)是本项目唯一的沟通渠道，如果在使用过程中遇到问题，请先查阅文档，如果仍无法解决，请查看相关日志，保存截图信息，给我们提交[Issues](https://github.com/hhyo/archery/issues)，请按照模板提供相关信息，否则会被直接关闭，感谢理解
