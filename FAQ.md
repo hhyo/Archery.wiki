@@ -54,12 +54,13 @@ inception无法连接备份库
 
 ## 工单状态一直是执行中
 从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理，使用redis作为缓存
-1. 检查日志记录是否正常启动了Django-Q服务，参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
-2. 查看日志是否有执行报错的信息，1.4.5以前版本执行报错不会修改状态工单为执行异常。
-3. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
+1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`downloads/log/archery.log`、`downloads/log/qcluster.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
+2. 使用`python manage.py qmonitor`确认qcluster的运行状态
+3. 检查日志是否有执行报错的信息，1.4.5以前版本执行报错不会修改状态工单为执行异常。
+4. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
 ![-w1317](images/15528955334760.jpg)
 
-4. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
+5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
 ## 无法生成回滚语句
 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
