@@ -3,6 +3,7 @@
 - [部署](部署)
   - [Docker部署（推荐）](https://github.com/hhyo/archery/wiki/部署#docker部署)
   - [手动部署](https://github.com/hhyo/archery/wiki/部署#手动部署)
+- [升级](升级)
 - [使用说明](使用说明)
   - [资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
   - [权限组](https://github.com/hhyo/archery/wiki/使用说明#权限组)
