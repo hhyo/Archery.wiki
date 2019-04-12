@@ -27,7 +27,7 @@ sys
 ```
 
 ## 检测SQL报错
-#### Must start as begin statement*
+#### Must start as begin statement* 或者 TypeError: '<' not supported between instances of 'NoneType' and 'int'
 Inception版本不正确导致，可以按照下列方法修改，或者直接使用推荐版本
 ```
 #修改venv4archer/lib/python3.6/site-packages/MySQLdb/connections.py
