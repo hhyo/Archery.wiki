@@ -1,7 +1,8 @@
+若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issues](https://github.com/hhyo/archery/issues)  
+请先进行issue搜索，或许就可以解决你的问题
 
 错误日志地址
 ============
-若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issues](https://github.com/hhyo/archery/issues)
 ```bash
 downloads/log/archery.log
 downloads/log/qcluster.log
