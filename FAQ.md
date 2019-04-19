@@ -178,3 +178,4 @@ location /static {
 ![](https://user-images.githubusercontent.com/35367394/56347930-f82c9b00-61f7-11e9-8ccf-daf3324df0e3.png)
 
 需要安装 msodbc驱动，具体参加[官方文档](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017)
+
