@@ -27,6 +27,7 @@
   - [SQL优化](https://github.com/hhyo/archery/wiki/配置项说明#sql优化)
   - [通知](https://github.com/hhyo/archery/wiki/配置项说明#通知)
   - [其他配置](https://github.com/hhyo/archery/wiki/配置项说明#其他配置)
+- [开发者指南](开发者指南)
 - [FAQ](FAQ)
   - [SQL上线相关](https://github.com/hhyo/archery/wiki/faq#sql上线相关)
   - [SQL查询相关](https://github.com/hhyo/archery/wiki/faq#sql查询相关)
