@@ -32,5 +32,5 @@
   - [SQL上线相关](https://github.com/hhyo/archery/wiki/faq#sql上线相关)
   - [SQL查询相关](https://github.com/hhyo/archery/wiki/faq#sql查询相关)
   - [SQL优化相关](https://github.com/hhyo/archery/wiki/faq#sql优化相关)
-  - [SQL优化相关](https://github.com/hhyo/archery/wiki/faq#inception相关)
+  - [inception相关](https://github.com/hhyo/archery/wiki/faq#inception相关)
   - [其他](https://github.com/hhyo/archery/wiki/faq#其他)
