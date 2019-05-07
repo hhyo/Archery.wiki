@@ -159,17 +159,19 @@ SQL优化相关
 inception相关
 =============
 ## 1.5.3 版本inception测试连接失败
-报错如：ValueError: invalid literal for int() with base 10: 'Inception2'
-修改如下代码后，成功连接：
+* 报错如：ValueError: invalid literal for int() with base 10: 'Inception2'
+* 修改如下代码后，成功连接：
+```
 vim /opt/dba/archery_1.5.3/venv4archery150/lib/python3.6/site-packages/pymysql/connections.py
-将 786行
+```
+* 将 786行
 ```
 def _request_authentication(self):
-        # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
-        if int(self.server_version.split('.', 1)[0]) >= 5:
-            self.client_flag |= CLIENT.MULTI_RESULTS
+    # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
+    if int(self.server_version.split('.', 1)[0]) >= 5:
+        self.client_flag |= CLIENT.MULTI_RESULTS
 ```
-修改为
+* 修改为
 ```
 def _request_authentication(self):
     # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
