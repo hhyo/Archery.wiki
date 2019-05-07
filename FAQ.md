@@ -156,6 +156,29 @@ SQL优化相关
 则脚本内的hostname就应该为`hostname="mysql:3306"`
 2. 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和实例配置的host:port一致
 
+inception相关
+=============
+## 1.5.3 版本inception测试连接失败
+报错如：ValueError: invalid literal for int() with base 10: 'Inception2'
+修改如下代码后，成功连接：
+vim /opt/dba/archery_1.5.3/venv4archery150/lib/python3.6/site-packages/pymysql/connections.py
+将 786行
+```
+def _request_authentication(self):
+        # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
+        if int(self.server_version.split('.', 1)[0]) >= 5:
+            self.client_flag |= CLIENT.MULTI_RESULTS
+```
+修改为
+```
+def _request_authentication(self):
+    # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
+    if self.server_version.split('.', 1)[0] == 'Inception2':
+        self.client_flag |= CLIENT.MULTI_RESULTS
+    elif int(self.server_version.split('.', 1)[0]) >= 5:
+        self.client_flag |= CLIENT.MULTI_RESULTS
+```
+
 其他
 =======
 ## 页面样式显示异常
