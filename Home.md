@@ -14,7 +14,10 @@ Archery是[archer](https://github.com/jly8866/archer)的分支项目，定位于
 
 ## 基础设置
 #### 添加实例
-实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL，主库用于SQL上线审核执行，从库用于SQL查询。
+- 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle
+- 所有实例均支持查询功能，仅MySQL/Redis/Oracle支持上线功能，并且只有MySQL支持执行备份
+- 通过实例标签：支持上线、支持查询来控制实例是否在SQL上线/查询中显示
+
 ![-w1336](images/15529192079184.jpg)
 #### 添加资源组
 资源组是一堆资源对象的集合，与用户关联后用来隔离资源访问权限，详细说明：[资源组](https://github.com/hhyo/archery/wiki/使用说明#资源组)
