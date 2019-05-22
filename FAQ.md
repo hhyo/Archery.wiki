@@ -86,8 +86,8 @@ inception无法连接备份库
 SQL查询相关
 ==============
 ## 申请查询权限选择资源组后不显示实例信息
-* 在线查询仅显示slave实例，用户所在资源组需要关联从库
-* 即使没有slave，也建议单独创建一个只读账号，在实例管理内添加为slave，并且准备好终止语句的脚本定时执行，避免对业务造成影响
+* 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
+* 建议单独创建一个只读账号，来区分上线实例和查询实例
 ## MySQL查询报错
 * 检查inception的连接以及inception对查询实例的连接
 * 若语句包含mysql关键字，可关闭inception的关键字检测，具体设置参考[Inception所支持的参数变量](https://inception-document.readthedocs.io/zh_CN/latest/variables/)
