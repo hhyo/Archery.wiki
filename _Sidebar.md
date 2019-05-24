@@ -20,6 +20,7 @@
   - [Themis](https://github.com/hhyo/archery/wiki/使用说明#themis)
   - [LDAP](https://github.com/hhyo/archery/wiki/使用说明#集成ldap)
   - [RDS管理](https://github.com/hhyo/archery/wiki/使用说明#阿里云rds管理)
+  - [实例管理](https://github.com/hhyo/archery/wiki/使用说明#实例管理)
 - [配置项说明](配置项说明)
   - [inception配置](https://github.com/hhyo/archery/wiki/配置项说明#inception配置)
   - [SQL上线](https://github.com/hhyo/archery/wiki/配置项说明#sql上线)
