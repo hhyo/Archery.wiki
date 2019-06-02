@@ -5,8 +5,6 @@
 ============
 ```bash
 downloads/log/archery.log
-downloads/log/qcluster.log
-downloads/log/soar.log
 # docker查看
 docker logs archery -f --tail=10
 ```
