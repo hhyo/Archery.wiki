@@ -1,5 +1,6 @@
-若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issues](https://github.com/hhyo/archery/issues)  
-请先进行issue搜索，或许就可以解决你的问题
+- 若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issue](https://github.com/hhyo/archery/issues)
+- 请先进行[Issue](https://github.com/hhyo/archery/issues)搜索，或许就可以解决你的问题
+- 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本
 
 错误日志地址
 ============
@@ -11,11 +12,22 @@ docker logs archery -f --tail=10
 
 SQL上线相关
 ==============
-SQL审核、执行、备份都基于Inception实现，建议使用SQL审核前先完整阅读[Inception使用规范及说明文档](https://inception-document.readthedocs.io/)，同时请使用推荐的Inception版本：https://github.com/hhyo/inception
+MySQL审核、执行、备份基于Inception/goInception实现，建议使用SQL审核前先完整阅读对应项目文档，Inception目前已停止维护，遇到问题可先切换到goInception，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
+- [goInception使用规范及说明文档](https://hanchuanchuan.github.io/goInception/)
+- [Inception使用规范及说明文档](https://inception-document.readthedocs.io/)
 
 ## 无法选择资源组、实例
-用户必须关联资源组才能访问资源组内的实例等资源信息，用户和实例之间目前是通过资源组间接关联，可在系统管理-资源组管理页面，进行组管理以及组关联对象管理
-通过实例标签：支持上线、支持查询来控制实例是否在SQL上线/查询中显示，必须给实例关联相应标签
+- 资源组必须关联实例
+用户和实例之间目前是通过资源组间接关联
+- 资源组必须关联用户
+用户仅可以查看关联的资源组以及资源组所关联的实例信息
+在系统管理-资源组管理页面，进行组管理以及组关联对象管理
+![-w1216](images/15630726579111.jpg)
+也可在用户管理中编辑用户，增加关联关系
+![-w1198](images/15630726976537.jpg)
+
+- 必须给实例关联[支持上线]标签
+在实例管理中编辑实例，给实例关联标签
 
 ## 选择MySQL实例后不显示数据库
 系统会默认过滤系统和测试数据库，过滤列表为
@@ -26,10 +38,13 @@ mysql
 test
 sys
 ```
+## 审核人无法查看申请人提交的工单
+相关issue: #84 #287
+审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-## 检测SQL报错
+## SQL检测报错[Inception]
 #### Must start as begin statement* 或者 TypeError: '<' not supported between instances of 'NoneType' and 'int'
-Inception版本不正确导致，可以按照下列方法修改，或者直接使用推荐版本
+Inception版本不正确导致出现兼容问题，可以按照下列方法修改，或者直接使用推荐版本：https://github.com/hhyo/inception
 ```
 #修改venv4archer/lib/python3.6/site-packages/MySQLdb/connections.py
 def show_warnings(self):
@@ -47,23 +62,28 @@ return warnings
 #### The backup dbname is too long
 主库配置的连接信息过长，Inception生成备份时需要依靠连接信息创建备份数据库，可使用ip或者cname别名缩短连接名信息
 #### invalid source infomation
-inception用来审核的账号，密码不能包含*
+inception用来审核的账号，密码不能包含*，同时用户和端口不能为空
 #### Incorrect database name ''**
 inception检查不支持子查询
 #### Invalid remote backup information**
 inception无法连接备份库
 
+## SQL上线执行语句失败，提示需要SUPER权限
+这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
+而这个操作需要super权限，所以会有这个错误提示
+相关issue: #129
 ## 工单状态一直是执行中
-从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理，使用redis作为缓存
-1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`downloads/log/archery.log`、`downloads/log/qcluster.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
+从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理
+1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`downloads/log/archery.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
 2. 使用`python manage.py qmonitor`确认qcluster的运行状态
-3. 检查日志是否有执行报错的信息，1.4.5以前版本执行报错不会修改状态工单为执行异常。
+3. 检查日志是否有执行报错的信息
 4. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
 ![-w1317](images/15528955334760.jpg)
 
 5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
-## 无法生成回滚语句
+## 回滚报错
+相关issue: #309  可在issue搜索回滚、备份关键字
 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
 ![-w1338](images/15528931832496.jpg)
 1. 阅读[Inception 备份功能说明](https://inception-document.readthedocs.io/zh_CN/latest/backup/)以及[Inception 对线上配置需求](https://inception-document.readthedocs.io/zh_CN/latest/requires/)
