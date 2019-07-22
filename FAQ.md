@@ -200,7 +200,11 @@ def _request_authentication(self):
     elif int(self.server_version.split('.', 1)[0]) >= 5:
         self.client_flag |= CLIENT.MULTI_RESULTS
 ```
-
+## 采用goinception后添加json类型字段报错
+```
+* 报错如下：报错不允许使用json类型(列'xxx')
+* 解决方法：在goincepiton的配置文件config.toml 添加enable_json_type=true
+```
 其他
 =======
 ## 页面样式显示异常
