@@ -39,10 +39,12 @@ test
 sys
 ```
 ## 审核人无法查看申请人提交的工单
-相关issue: #84 #287
-审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
+- 相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
+- 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-## SQL检测报错[Inception]
+## MySQL检测报错
+**以下错误均出现在Inception中，切换到goInception和避免所有问题**
+
 #### Must start as begin statement* 或者 TypeError: '<' not supported between instances of 'NoneType' and 'int'
 Inception版本不正确导致出现兼容问题，可以按照下列方法修改，或者直接使用推荐版本：https://github.com/hhyo/inception
 ```
@@ -69,9 +71,10 @@ inception检查不支持子查询
 inception无法连接备份库
 
 ## SQL上线执行语句失败，提示需要SUPER权限
-这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
+- 相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
+- 这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
 而这个操作需要super权限，所以会有这个错误提示
-相关issue: #129
+
 ## 工单状态一直是执行中
 从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理
 1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`downloads/log/archery.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
@@ -79,14 +82,13 @@ inception无法连接备份库
 3. 检查日志是否有执行报错的信息
 4. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
 ![-w1317](images/15528955334760.jpg)
-
 5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
 ## 回滚报错
-相关issue: #309  可在issue搜索回滚、备份关键字
-错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
+- 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
+- 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
 ![-w1338](images/15528931832496.jpg)
-1. 阅读[Inception 备份功能说明](https://inception-document.readthedocs.io/zh_CN/latest/backup/)以及[Inception 对线上配置需求](https://inception-document.readthedocs.io/zh_CN/latest/requires/)
+1. 使用前先完整阅读[goInception](https://hanchuanchuan.github.io/goInception/)和[Inception](https://inception-document.readthedocs.io/)项目文档
 2. 检查系统配置里面inception备份库的相关配置
 3. 检查inception配置文件inc.cnf里面的inception_remote_相关配置
 4. 检查inception审核用户和备份用户权限，权限参考
@@ -95,8 +97,7 @@ inception无法连接备份库
     GRANT SELECT, INSERT, CREATE ON *.* TO 'inception_bak'
     — inception审核用户（主库配置用户，如果要使用会话管理需要赋予SUPER权限，如果需要使用OSC，请额外配置权限）
     GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO 'inception'
-    ```
-    
+    ``` 
 5. 检查binlog是否开启，并且格式需要为ROW，binlog_row_image为FULL
 6. 检查DML的表是否存在主键
 7. 检查语句是否有影响数据
@@ -176,30 +177,6 @@ SQL优化相关
 则脚本内的hostname就应该为`hostname="mysql:3306"`
 2. 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和实例配置的host:port一致
 
-inception相关
-=============
-## inception测试连接失败
-* 报错如：ValueError: invalid literal for int() with base 10: 'Inception2'
-* 修改如下代码后，成功连接：
-```
-vim /opt/dba/archery_1.5.3/venv4archery150/lib/python3.6/site-packages/pymysql/connections.py
-```
-* 将 786行
-```
-def _request_authentication(self):
-    # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
-    if int(self.server_version.split('.', 1)[0]) >= 5:
-        self.client_flag |= CLIENT.MULTI_RESULTS
-```
-* 修改为
-```
-def _request_authentication(self):
-    # https://dev.mysql.com/doc/internals/en/connection-phase-packets.html#packet-Protocol::HandshakeResponse
-    if self.server_version.split('.', 1)[0] == 'Inception2':
-        self.client_flag |= CLIENT.MULTI_RESULTS
-    elif int(self.server_version.split('.', 1)[0]) >= 5:
-        self.client_flag |= CLIENT.MULTI_RESULTS
-```
 ## 采用goinception后添加json类型字段报错
 ```
 * 报错如下：报错不允许使用json类型(列'xxx')
