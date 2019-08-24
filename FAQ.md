@@ -137,25 +137,24 @@ mysql -h$archery_host -P$archery_port -u$archery_user -p$archery_pw $archery_db 
 cat instances.list|while read instance_name host port 
 do 
 mysql -h$host -P$port -u$user -p$pw -N -e "
-SELECT
-  CASE WHEN COLUMN_NAME LIKE '%phone%'
- THEN 1
-  WHEN COLUMN_NAME LIKE '%mobile%'
- THEN 1
- WHEN COLUMN_NAME LIKE '%id_number%'
- THEN 3
- WHEN COLUMN_NAME LIKE '%mail%'
- THEN 5
- END AS rule_type,
-  1 AS active,
-  '$instance_name' instance_name,
-  TABLE_SCHEMA table_schema,
-  TABLE_NAME table_name,
-  COLUMN_NAME column_name,
-  COLUMN_COMMENT column_comment
+SELECT CASE
+         WHEN COLUMN_NAME REGEXP 'phone|mobile|phone_number'
+           THEN 1
+         WHEN COLUMN_NAME REGEXP 'id_number|idcard'
+           THEN 3
+         WHEN COLUMN_NAME REGEXP 'mail'
+           THEN 4
+         WHEN COLUMN_NAME REGEXP 'pwd|password'
+           THEN 6
+         END AS       rule_type,
+       1     AS       active,
+       '$instance_id' instance_id,
+       TABLE_SCHEMA   table_schema,
+       TABLE_NAME     table_name,
+       COLUMN_NAME    column_name,
+       COLUMN_COMMENT column_comment
 FROM information_schema.COLUMNS
-WHERE (COLUMN_NAME LIKE '%phone%' OR COLUMN_NAME LIKE '%mobile%' OR COLUMN_NAME LIKE '%id_number%' OR COLUMN_NAME LIKE '%mail%' )
-AND TABLE_SCHEMA NOT IN ('information_schema', 'performance_schema', 'mysql', 'test', 'sys') 
+WHERE COLUMN_NAME REGEXP 'phone|mobile|phone_number|id_number|idcard|mail|pwd|password'
 AND TABLE_NAME NOT LIKE 'tmp%';">$instance_name.txt
 
 # 更新表数据
