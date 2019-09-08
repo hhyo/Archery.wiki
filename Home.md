@@ -6,7 +6,7 @@ Archery是[archer](https://github.com/jly8866/archer)的分支项目，定位于
 快速开始
 ===============
 ## 部署
-- [Docker部署（推荐）](https://github.com/hhyo/archery/wiki/部署#docker部署)
+- [Docker部署](https://github.com/hhyo/archery/wiki/部署#docker部署)
 - [手动部署](https://github.com/hhyo/archery/wiki/部署#手动部署)
 
 ## 修改配置项
