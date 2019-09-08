@@ -1,7 +1,7 @@
 - [Home](Home)
 - [功能列表](功能列表)
 - [部署](部署)
-  - [Docker部署（推荐）](https://github.com/hhyo/archery/wiki/部署#docker部署)
+  - [Docker部署](https://github.com/hhyo/archery/wiki/部署#docker部署)
   - [手动部署](https://github.com/hhyo/archery/wiki/部署#手动部署)
 - [升级](升级)
 - [配置项说明](配置项说明)
