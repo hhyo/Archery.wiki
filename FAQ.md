@@ -6,7 +6,7 @@
 ============
 ```bash
 downloads/log/archery.log
-# docker查看
+# docker查看，可能不完整，以日志文件为准
 docker logs archery -f --tail=10
 ```
 
