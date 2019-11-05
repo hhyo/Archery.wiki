@@ -105,7 +105,7 @@ inception无法连接备份库
 
 SQL查询相关
 ==============
-- 相关issue: [#145](https://github.com/hhyo/Archery/issues/84) [#145]
+- 相关issue: [#145](https://github.com/hhyo/Archery/issues/145)
 ## 申请查询权限选择资源组后不显示实例信息
 * 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 * 建议单独创建一个只读账号，来区分上线实例和查询实例
