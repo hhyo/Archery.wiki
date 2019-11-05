@@ -1,6 +1,6 @@
-- 若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issue](https://github.com/hhyo/archery/issues)
+- 若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issue](https://github.com/hhyo/archery/issues)，issue中请贴文本日志    
 - 请先进行[Issue](https://github.com/hhyo/archery/issues)搜索，或许就可以解决你的问题
-- 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本
+- 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本，其他分支都是非稳定版本，不受支持    
 
 错误日志地址
 ============
@@ -17,20 +17,19 @@ MySQL审核、执行、备份基于Inception/goInception实现，建议使用SQL
 - [Inception使用规范及说明文档](https://inception-document.readthedocs.io/)
 
 ## 无法选择资源组、实例
-- 资源组必须关联实例
+- 资源组必须关联实例    
 用户和实例之间目前是通过资源组间接关联
-- 资源组必须关联用户
-用户仅可以查看关联的资源组以及资源组所关联的实例信息
-在系统管理-资源组管理页面，进行组管理以及组关联对象管理
+- 资源组必须关联用户    
+用户仅可以查看关联的资源组以及资源组所关联的实例信息，在系统管理-资源组管理页面，进行组管理以及组关联对象管理
 ![-w1216](images/15630726579111.jpg)
 也可在用户管理中编辑用户，增加关联关系
 ![-w1198](images/15630726976537.jpg)
 
-- 必须给实例关联[支持上线]标签
+- 必须给实例关联[支持上线]标签    
 在实例管理中编辑实例，给实例关联标签
 
 ## 选择MySQL实例后不显示数据库
-系统会默认过滤系统和测试数据库，过滤列表为
+系统会默认过滤系统和测试数据库，目前无法配置，过滤列表为
 ```
 information_schema
 performance_schema
@@ -106,6 +105,7 @@ inception无法连接备份库
 
 SQL查询相关
 ==============
+- 相关issue: [#145](https://github.com/hhyo/Archery/issues/84) [#145]
 ## 申请查询权限选择资源组后不显示实例信息
 * 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 * 建议单独创建一个只读账号，来区分上线实例和查询实例
