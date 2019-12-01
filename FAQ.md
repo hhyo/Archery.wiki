@@ -5,7 +5,9 @@
 错误日志地址
 ============
 ```bash
-downloads/log/archery.log
+/downloads/log/archery.log
+/downloads/log/qcluster.log
+/downloads/log/soar.log
 # docker查看，可能不完整，以日志文件为准
 docker logs archery -f --tail=10
 ```
@@ -76,7 +78,7 @@ inception无法连接备份库
 
 ## 工单状态一直是执行中
 从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理
-1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`downloads/log/archery.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
+1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
 2. 使用`python manage.py qmonitor`确认qcluster的运行状态
 3. 检查日志是否有执行报错的信息
 4. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
@@ -109,10 +111,9 @@ SQL查询相关
 ## 申请查询权限选择资源组后不显示实例信息
 * 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 * 建议单独创建一个只读账号，来区分上线实例和查询实例
-## MySQL查询报错
-* 检查inception的连接以及inception对查询实例的连接
-* 若语句包含mysql关键字，可关闭inception的关键字检测，具体设置参考[Inception所支持的参数变量](https://inception-document.readthedocs.io/zh_CN/latest/variables/)
-* 若提示语和inception解析语法树相关，可参考配置项[QUERY_CHECK说明](https://github.com/hhyo/archery/wiki/配置项说明#query_check)
+## MySQL查询提示无法校验查询语句权限，请联系管理员
+从v1.7.3开始，使用goInception来解析语句，进行表权限校验，在此之前是使用Inception解析
+* 检查goInception的连接以及goInception对查询实例的连接
 
 ## 脱敏字段添加过于繁琐
 可参考下面的脚本，定时运行即可
