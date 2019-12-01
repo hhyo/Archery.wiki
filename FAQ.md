@@ -5,9 +5,9 @@
 错误日志地址
 ============
 ```bash
-/downloads/log/archery.log
-/downloads/log/qcluster.log
-/downloads/log/soar.log
+logs/archery.log
+logs/qcluster.log
+logs/soar.log
 # docker查看，可能不完整，以日志文件为准
 docker logs archery -f --tail=10
 ```
@@ -112,8 +112,7 @@ SQL查询相关
 * 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 * 建议单独创建一个只读账号，来区分上线实例和查询实例
 ## MySQL查询提示无法校验查询语句权限，请联系管理员
-从v1.7.3开始，使用goInception来解析语句，进行表权限校验，在此之前是使用Inception解析
-* 检查goInception的连接以及goInception对查询实例的连接
+从v1.7.3开始，使用goInception来解析语句，进行表权限校验，在此之前是使用Inception解析，注意检查goInception的连接以及goInception对查询实例的连接
 
 ## 脱敏字段添加过于繁琐
 可参考下面的脚本，定时运行即可
@@ -165,9 +164,9 @@ done
 
 ## 脱敏查询规则未生效
 1. 检查配置管理是否开启了脱敏配置
-2. 检查脱敏字段是否命中（名称区分大小写，实例名称和从库名称是否一致）
+2. 检查脱敏字段是否命中（名称区分大小写，关联实例和查询实例是否一致）
 3. 检查脱敏规则的正则表达式是否可以匹配到数据，无法匹配的会返回原结果
-4. 检查是否关闭了QUERY_CHECK参数
+4. 检查是否关闭了QUERY_CHECK参数，关闭该参数遇到无法解析的脱敏语句会直接跳过
 
 SQL优化相关
 =============
