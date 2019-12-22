@@ -47,7 +47,7 @@ sys
 - 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
 ## MySQL检测报错
-**以下错误均出现在Inception中，切换到goInception和避免所有问题**
+以下错误均出现在Inception中，切换到goInception和避免所有问题
 
 #### Must start as begin statement* 或者 TypeError: '<' not supported between instances of 'NoneType' and 'int'
 Inception版本不正确导致出现兼容问题，可以按照下列方法修改，或者直接使用推荐版本：https://github.com/hhyo/inception
@@ -80,12 +80,9 @@ inception无法连接备份库
 而这个操作需要super权限，所以会有这个错误提示
 
 ## 工单状态一直是执行中
-从1.4.0版本开始，执行工单改成异步队列操作，由Django-Q模块处理
-1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`，启动参考[启动django-q](https://github.com/hhyo/archery/wiki/部署#启动django-q)
+1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`
 2. 使用`python manage.py qmonitor`确认qcluster的运行状态
 3. 检查日志是否有执行报错的信息
-4. 检查系统管理-其他配置管理-全部后台数据，DJANGO-Q的Failed tasks记录，该表会记录所有失败的task执行信息
-![-w1317](images/15528955334760.jpg)
 5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
 ## 回滚报错
@@ -115,7 +112,7 @@ SQL查询相关
 * 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 * 建议单独创建一个只读账号，来区分上线实例和查询实例
 ## MySQL查询提示无法校验查询语句权限，请联系管理员
-从v1.7.3开始，使用goInception来解析语句，进行表权限校验，在此之前是使用Inception解析，注意检查goInception的连接以及goInception对查询实例的连接
+从v1.7.3开始，使用goInception来解析语句，进行表权限校验，注意检查goInception的连接以及goInception对查询实例的连接
 
 ## 脱敏字段添加过于繁琐
 可参考下面的脚本，定时运行即可
@@ -167,7 +164,7 @@ done
 
 ## 脱敏查询规则未生效
 1. 检查配置管理是否开启了脱敏配置
-2. 检查脱敏字段是否命中（名称区分大小写，关联实例和查询实例是否一致）
+2. 检查脱敏字段是否命中（名称区分大小写，关联实例和查询实例是否一致)
 3. 检查脱敏规则的正则表达式是否可以匹配到数据，无法匹配的会返回原结果
 4. 检查是否关闭了QUERY_CHECK参数，关闭该参数遇到无法解析的脱敏语句会直接跳过
 
