@@ -1,4 +1,4 @@
-- [介绍](index)
+- [快速开始](home)
 - [功能清单](features)
 - [部署/升级](部署)
   - [Docker部署](https://github.com/hhyo/archery/wiki/docker)
