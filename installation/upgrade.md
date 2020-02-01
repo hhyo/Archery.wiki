@@ -1,5 +1,4 @@
-通用升级步骤
-=============
+# 通用升级步骤
 升级分为两步，数据库变更和服务更新，以Release v1.3.8升级为Release v1.5.0为例
 ### 执行数据库变更脚本（请注意数据备份）
 脚本文件地址：[init_sql](https://github.com/hhyo/archery/blob/master/src/init_sql)  

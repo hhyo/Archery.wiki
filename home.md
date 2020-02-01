@@ -1,5 +1,10 @@
-快速开始
-===============
+# 快速开始
+## [在线体验](https://demo.archerydms.com)
+
+| 账号 | 密码 |
+| --- | --- |
+| archer | archer |
+
 ## 部署
 - [Docker部署](https://github.com/hhyo/archery/wiki/部署#docker部署)
 - [手动部署](https://github.com/hhyo/archery/wiki/部署#手动部署)

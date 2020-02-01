@@ -1,6 +1,5 @@
-手动部署
-===========
-Centos7可以参考[Dockerfile](https://github.com/hhyo/archery/blob/master/src/docker/Dockerfile)，相当于详细的安装步骤，以下安装步骤同样以Centos7为例
+# 手动部署
+Centos7可以参考[Dockerfile](https://github.com/hhyo/archery/blob/master/src/docker/Dockerfile-base)和Dockerfile，相当于详细的安装步骤，以下安装步骤同样以Centos7为例
 ## 安装
 ### 安装Python和virtualenv
 #### 编译安装

@@ -1,9 +1,9 @@
+# FAQ
 - 若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issue](https://github.com/hhyo/archery/issues)，issue中请贴文本日志    
 - 请先进行[Issue](https://github.com/hhyo/archery/issues)搜索，或许就可以解决你的问题
 - 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本，其他分支都是非稳定版本，不受支持    
 
-错误日志地址
-============
+## 错误日志地址
 ```bash
 logs/archery.log
 logs/qcluster.log
@@ -12,13 +12,12 @@ logs/soar.log
 docker logs archery -f --tail=10
 ```
 
-SQL上线相关
-==============
+## SQL上线相关
 MySQL审核、执行、备份基于Inception/goInception实现，建议使用SQL审核前先完整阅读对应项目文档，Inception目前已停止维护，遇到问题可先切换到goInception，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
 - [goInception使用规范及说明文档](https://hanchuanchuan.github.io/goInception/)
 - [Inception使用规范及说明文档](https://inception-document.readthedocs.io/)
 
-## 无法选择资源组、实例
+### 无法选择资源组、实例
 - 资源组必须关联实例    
 用户和实例之间目前是通过资源组间接关联
 - 资源组必须关联用户    
@@ -33,7 +32,7 @@ MySQL审核、执行、备份基于Inception/goInception实现，建议使用SQL
 - 资源组属性里一定不能设置 删除: 是
 设置为 删除: [是]时，不显示资源组列表，如需显示一定要设置[否]
 
-## 选择MySQL实例后不显示数据库
+### 选择MySQL实例后不显示数据库
 系统会默认过滤系统和测试数据库，目前无法配置，过滤列表为
 ```
 information_schema
@@ -42,14 +41,15 @@ mysql
 test
 sys
 ```
-## 审核人无法查看申请人提交的工单
-- 相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
+### 审核人无法查看申请人提交的工单
+相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
 - 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-## MySQL检测报错
+### MySQL检测报错
 以下错误均出现在Inception中，切换到goInception和避免所有问题
 
-#### Must start as begin statement* 或者 TypeError: '<' not supported between instances of 'NoneType' and 'int'
+#### Must start as begin statement 
+或者提示`TypeError: '<' not supported between instances of 'NoneType' and 'int'`
 Inception版本不正确导致出现兼容问题，可以按照下列方法修改，或者直接使用推荐版本：https://github.com/hhyo/inception
 ```
 #修改venv4archer/lib/python3.6/site-packages/MySQLdb/connections.py
@@ -74,19 +74,19 @@ inception检查不支持子查询
 #### Invalid remote backup information**
 inception无法连接备份库
 
-## SQL上线执行语句失败，提示需要SUPER权限
-- 相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
+#### SQL上线执行语句失败，提示需要SUPER权限
+相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
 - 这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
 而这个操作需要super权限，所以会有这个错误提示
 
-## 工单状态一直是执行中
+#### 工单状态一直是执行中
 1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`
 2. 使用`python manage.py qmonitor`确认qcluster的运行状态
 3. 检查日志是否有执行报错的信息
 5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
 ## 回滚报错
-- 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
+相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
 - 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
 ![-w1338](images/15528931832496.jpg)
 1. 使用前先完整阅读[goInception](https://hanchuanchuan.github.io/goInception/)和[Inception](https://inception-document.readthedocs.io/)项目文档
@@ -105,16 +105,15 @@ inception无法连接备份库
 8. 检查备份库是否开启autocommit
 9. mariadb不会生成备份
 
-SQL查询相关
-==============
-- 相关issue: [#145](https://github.com/hhyo/Archery/issues/145)
-## 申请查询权限选择资源组后不显示实例信息
-* 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
-* 建议单独创建一个只读账号，来区分上线实例和查询实例
-## MySQL查询提示无法校验查询语句权限，请联系管理员
+## SQL查询相关
+相关issue: [#145](https://github.com/hhyo/Archery/issues/145)
+### 申请查询权限选择资源组后不显示实例信息
+- 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
+- 建议单独创建一个只读账号，来区分上线实例和查询实例
+### MySQL查询提示无法校验查询语句权限，请联系管理员
 从v1.7.3开始，使用goInception来解析语句，进行表权限校验，注意检查goInception的连接以及goInception对查询实例的连接
 
-## 脱敏字段添加过于繁琐
+### 脱敏字段添加过于繁琐
 可参考下面的脚本，定时运行即可
 ```bash
 DIR="$( cd "$( dirname "$0"  )" && pwd  )"
@@ -168,22 +167,20 @@ done
 3. 检查脱敏规则的正则表达式是否可以匹配到数据，无法匹配的会返回原结果
 4. 检查是否关闭了QUERY_CHECK参数，关闭该参数遇到无法解析的脱敏语句会直接跳过
 
-SQL优化相关
-=============
-## 慢日志不显示
+## SQL优化相关
+### 慢日志不显示
 1. 检查脚本内的配置，hostname和实例配置表中的内容是否保持一致，比如实例列表配置如下
 ![-w1125](images/15528944044843.jpg)
 则脚本内的hostname就应该为`hostname="mysql:3306"`
 2. 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和实例配置的host:port一致
 
-## 采用goinception后添加json类型字段报错
+### 采用goinception后添加json类型字段报错
 ```
 * 报错如下：报错不允许使用json类型(列'xxx')
 * 解决方法：在goincepiton的配置文件config.toml 添加enable_json_type=true
 ```
-其他
-=======
-## 页面样式显示异常
+## 其他
+### 页面样式显示异常
 通常显示如下
 ![-w1337](images/15528948822161.jpg)
 这是因为NGINX的静态资源配置不正确，无法访问样式文件，修改相关配置即可，假如
@@ -195,11 +192,11 @@ location /static {
        }
 ```
 
-## 普通用户点击修改密码后无法登录管理页面
+### 普通用户点击修改密码后无法登录管理页面
 进入用户管理页面开启职员状态即可
 ![-w1330](images/15528951801767.jpg)
 
-## MS SQL server 连接异常
+### MS SQL server 连接异常
 ![](https://user-images.githubusercontent.com/35367394/56347930-f82c9b00-61f7-11e9-8ccf-daf3324df0e3.png)
 
 需要安装 msodbc驱动，具体参加[官方文档](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017)
