@@ -1,8 +1,7 @@
-本页所列的配置项都是从settings中剥离出来的，可以实时修改，即时生效
+本页所列的配置项可以实时修改，即时生效
 
 ![-w1342](images/15529177917926.jpg)
-Inception配置
-=================
+## Inception配置
 ##### INCEPTION
 是否启用Inception替换goInception，开启后需要配置Inception的连接信息，备份库的配置地址可复用，将会使用Inception来替代goInception对MySQL进行审核和执行
 ##### GO_INCEPTION_HOST
@@ -39,8 +38,7 @@ goInception/Inception的备份库链接用户
 
 **需要注意的是，该配置信息，仅仅用于archery从备份库查询回滚语句使用，该配置信息不会被goInception服务使用，goInception连接备份库使用的数据库连接信息应在其自身的config.toml中配置。**
 
-SQL上线
-=================
+## SQL上线
 ##### CRITICAL_DDL_REGEX
 高危SQL语句正则判断条件，用于控制禁止提交的语句，匹配的语句会禁止提交，例如`^truncate|^rename|^delete`则会禁止提交清空表、修改表名、删除操作的SQL语句，前端展现如下
 ![-w1089](images/15528789299184.jpg)
@@ -59,8 +57,7 @@ SQL上线
 #### MANNUAL
 是否开启SQL上线手工执行确认，开启后在审核通过的工单详情中会出现手工确认按钮，可以仅仅依靠Archery走工单流程，手动执行语句并且确认执行结束
 
-SQL查询
-=================
+## SQL查询
 ##### QUERY_CHECK
 相关issues: https://github.com/hhyo/Archery/issues/145
 
@@ -83,8 +80,7 @@ SQL查询
 ##### ADMIN_QUERY_LIMIT
 超级管理员的查询限制行数，超级管理员查询数据时不做权限校验，仅由该参数设置最大行数
 
-SQL优化
-=================
+## SQL优化
 ##### SQLADVISOR_PATH
 SQLAdvisor的可执行文件路径，路径需要完整，docker镜像内已经集成
 * 1.4.0以前的docker版本配置成`/opt/sqladvisor`
@@ -98,11 +94,10 @@ SOAR的可执行文件路径，路径需要完整，docker镜像内已经集成�
 ##### SOAR_TEST_DSN
 参考SOAR文档：[命令行参数配置DSN](https://github.com/XiaoMi/soar/blob/master/doc/config.md#命令行参数配置dsn)
 
-通知
-=================
+## 通知
 ##### ARCHERY_BASE_URL
 系统首页地址, 用于钉钉和邮件发送链接使用，如https://archery.xx.com/
-## MAIL
+### MAIL
 是否开启邮件通知
 ##### MAIL_SSL
 是否使用SSL连接
@@ -117,13 +112,12 @@ SOAR的可执行文件路径，路径需要完整，docker镜像内已经集成�
 ##### DDL_NOTIFY_AUTH_GROUP
 DDL工单通知权限组名，对应权限组管理页面的名称，为空则不通知，仅DDL工单执行完毕时会进行通知
 ![-w1311](images/15528895708114.jpg)
-## DING
+### DING
 是否开启钉钉通知，需要配置资源组的机器人webhook连接
-## DING_TO_PERSON
+##### DING_TO_PERSON
 是否开启钉钉个人通知，使用微应用＋工作通知实现
 
-其他配置
-=================
+## 其他配置
 ##### INDEX_PATH_URL
 系统首页路径，默认是SQL工单页面
 ##### SCHEMASYNC
