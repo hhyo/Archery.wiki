@@ -1,8 +1,3 @@
-介绍
-============
-Archery是[archer](https://github.com/jly8866/archer)的分支项目，定位于SQL审核查询平台，附加部分DB运维功能，所有功能都兼容手机端操作，[功能列表](https://github.com/hhyo/Archery/wiki/功能列表)
-
-
 快速开始
 ===============
 ## 部署
