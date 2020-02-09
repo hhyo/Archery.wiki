@@ -78,7 +78,7 @@ cd archery-1.7.4
 pip3 install -r requirements.txt -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 
 # 如果使用yum安装的python3，安装mysqlclient可能提示提示缺少Python.h，可安装
-yum -y python36-devel
+yum -y install python36-devel
 
 ```
 
