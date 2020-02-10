@@ -54,16 +54,15 @@ goInception/Inception的备份库链接用户
 ##### MAX_UPDATE_ROWS
 自动审批允许工单最大更新行数，系统会遍历工单内所有update语句，使用explain预估影响行数，当影响函数超过该值时则工单需要人工审批
 #### MANNUAL
-是否开启SQL上线手工执行确认，开启后在审核通过的工单详情中会出现手工确认按钮，可以仅仅依靠Archery走工单流程，手动执行语句并且确认执行结束
+是否开启SQL上线手工执行确认，开启后在审核通过的工单详情中会出现手工确认按钮，可以仅仅依靠Archery走工单流程，DBA线下手动执行语句并且确认执行结束
 
 ## SQL查询
 ##### QUERY_CHECK
 相关issues: https://github.com/hhyo/Archery/issues/145
 
-是否开启SQL查询的Inception检测，平台的SQL查询功能依靠[Inception的语法树打印](https://inception-document.readthedocs.io/zh_CN/latest/queryprint/#inception)来解析查询语句中包含的库、表、字段信息，从而进行权限校验和数据脱敏
-* 开启QUERY_CHECK后，如果遇到Inception无法解析的语句，或者archery处理解析结果时报错，则会直接抛出错误信息，禁止查询
-* 关闭QUERY_CHECK后，如果遇到Inception无法解析的语句，系统仅仅会校验用户是否拥有当前选择的库权限，不再验证表权限以及进行数据脱敏，会有数据泄露的风险，请谨慎选择
-* 权限校验目前不支持的语法：嵌套子查询
+是否开启SQL查询脱敏的Inception检测，平台的SQL查询功能依靠[Inception的语法树打印](https://inception-document.readthedocs.io/zh_CN/latest/queryprint/#inception)来解析查询语句中包含的库、表、字段信息，从而进行数据脱敏
+* 开启QUERY_CHECK后，如果遇到Inception无法解析的语句，则会直接抛出错误信息，禁止查询
+* 关闭QUERY_CHECK后，如果遇到Inception无法解析的语句，系统不再进行数据脱敏，会有数据泄露的风险，请谨慎选择
 * 动态脱敏不支持的语法：嵌套子查询、部分非单字段函数，如`concat(phone,',')、max(id+num)`
 
 ##### DATA_MASKING
@@ -96,6 +95,9 @@ SOAR的可执行文件路径，路径需要完整，docker镜像内已经集成�
 ## 通知
 ##### ARCHERY_BASE_URL
 系统首页地址, 用于钉钉和邮件发送链接使用，如https://archery.xx.com/
+##### DDL_NOTIFY_AUTH_GROUP
+DDL工单通知权限组名，对应权限组管理页面的名称，为空则不通知，仅DDL工单执行完毕时会进行通知
+![-w1311](images/15528895708114.jpg)
 ### MAIL
 是否开启邮件通知
 ##### MAIL_SSL
@@ -108,24 +110,22 @@ SOAR的可执行文件路径，路径需要完整，docker镜像内已经集成�
 邮件用户名
 ##### MAIL_SMTP_PASSWORD
 邮件密码，一般为生成的授权码
-##### DDL_NOTIFY_AUTH_GROUP
-DDL工单通知权限组名，对应权限组管理页面的名称，为空则不通知，仅DDL工单执行完毕时会进行通知
-![-w1311](images/15528895708114.jpg)
 ### DING
-是否开启钉钉通知，需要配置资源组的机器人webhook连接
+是否开启钉钉通知，开启后需要配置资源组的机器人webhook连接，资源组内的所有通知都会通过机器人推送
 ##### DING_TO_PERSON
 是否开启钉钉个人通知，使用微应用＋工作通知实现
+### 企业微信
+参考企业微信接入开发文档，配置成功后消息会通过企业微信通知
 
 ## 其他配置
+### 阿里云认证信息
+实例关联RDS实例ID后，会调用RDS接口获取慢日志、进程、表空间，其中进程和表空间的获取需要管理权限的key
 ##### INDEX_PATH_URL
 系统首页路径，默认是SQL工单页面
-##### SCHEMASYNC
-SCHEMASYNC调用路径，用于实现表结构对比功能，docker镜像内已经集成
-* docker部署请配置为`/opt/venv4schemasync/bin/schemasync`
-
 ##### BINLOG2SQL
 BINLOG2SQL调用路径，用于实现binlog2sql解析的功能，docker镜像内已经集成
 * docker部署请配置为`/opt/archery/src/plugins/binlog2sql/binlog2sql.py`
+
 ##### DEFAULT_AUTH_GROUP
 默认权限组名，新用户首次登录自动关联, 老用户请手动配置
 ##### DEFAULT_RESOURCE_GROUP

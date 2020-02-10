@@ -1,5 +1,5 @@
 # 手动部署
-Centos7可以参考[Dockerfile](https://github.com/hhyo/archery/blob/master/src/docker/Dockerfile-base)和Dockerfile，相当于详细的安装步骤，以下安装步骤同样以Centos7为例
+Centos7可以参考[Dockerfile-base](https://github.com/hhyo/archery/blob/master/src/docker/Dockerfile-base)和Dockerfile，相当于详细的安装步骤，以下安装步骤同样以Centos7为例
 ## 安装
 ### 安装Python和virtualenv
 #### 编译安装
@@ -65,16 +65,17 @@ sudo yum install unixODBC-devel
 yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_64/getPackage/oracle-instantclient19.3-basiclite-19.3.0.0.0-1.x86_64.rpm
 ```
 
-#### 下载release包，安装依赖库
+#### 下载最新release包，安装依赖库
+Release版本见[Releases](https://github.com/hhyo/archery/releases/)
 ```bash
-wget "https://github.com/hhyo/archery/archive/v1.7.4.tar.gz"
-tar -xzvf v1.7.4.tar.gz
+wget "https://github.com/hhyo/archery/archive/v1.7.7.tar.gz"
+tar -xzvf v1.7.7.tar.gz
 
 # 安装系统依赖
 yum -y install gcc gcc-c++ python-devel mysql-devel openldap-devel unixODBC-devel gettext
 
 # 安装依赖库
-cd archery-1.7.4
+cd archery-1.7.7
 pip3 install -r requirements.txt -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 
 # 如果使用yum安装的python3，安装mysqlclient可能提示提示缺少Python.h，可安装
@@ -167,7 +168,9 @@ Q_CLUSTER = {
     'save_limit': 0,
     'queue_limit': 50,
     'label': 'Django Q',
-    'django_redis': 'default'
+    'django_redis': 'default',
+    'sync': False  # 本地调试可以修改为True，使用同步模式
+
 }
 ```
 ### 缓存配置
@@ -179,6 +182,8 @@ CACHES = {
         "LOCATION": "redis://127.0.0.1:6379/0", # redis://host:port/db
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
+            "PASSWORD": ""
+
         }
     }
 }
@@ -190,7 +195,7 @@ python3 manage.py makemigrations sql
 python3 manage.py migrate 
 
 # 数据初始化
-python3 manage.py loaddata initial_data.json
+python3 manage.py dbshell<sql/fixtures/auth_group.sql
 
 # 创建管理用户
 python3 manage.py createsuperuser
