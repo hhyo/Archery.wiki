@@ -19,7 +19,7 @@ v1.4.5_v1.5.0.sql
 
 #### 手动部署
 1. 下载对应Release版本的压缩包：[Releases](https://github.com/hhyo/archery/releases/) 
-2. 按照配置文件的说明修改相关配置：[修改配置](https://github.com/hhyo/archery/wiki/部署#修改配置)
+2. 按照配置文件的说明修改相关配置：[修改配置](https://archerydms.com/installation/manual/#_5)
 3. 重新安装依赖，以免存在依赖变更`pip install -r requirements.txt`
 4. 重新启动服务：[启动](https://github.com/hhyo/archery/wiki/部署#启动-1)
 
