@@ -12,12 +12,11 @@ v1.4.5_v1.5.0.sql
 
 ### 更新服务
 #### Docker安装
-1. 数据库脚本升级docker exec -it mysql /bin/bash 进入mysql容器 mysql -uroot -ppass archery < v1.4.5_v1.5.0.sql
-1. 对比对应Release版本的docker运行配置样例：https://github.com/hhyo/Archery/tree/master/src/docker-compose
-2. 按照最新配置调整yaml文件，并且修改archery版本，如hhyo/archery:1.5.0 
-3. 下载对应版本的配置文件：https://github.com/hhyo/Archery/blob/master/archery/settings.py
-4. 按照配置文件的说明修改相关配置：[修改配置](https://github.com/hhyo/archery/wiki/部署#修改配置)
-5. 重新执行 `docker-compose -f docker-compose.yml up -d`启动服务
+1. 下载对应Release版本的压缩包：[Releases](https://github.com/hhyo/archery/releases/) 
+2. 对比src/docker-compose文件夹，按照最新配置进行调整，注意务必更新settings.py文件，否则可能无法启动
+3. 执行数据库升级脚本，使用`docker exec -it mysql /bin/bash`进入mysql容器，执行`mysql -uroot -ppass archery < v1.4.5_v1.5.0.sql`
+4. 重新执行 `docker-compose -f docker-compose.yml up -d`启动服务
+
 #### 手动部署
 1. 下载对应Release版本的压缩包：[Releases](https://github.com/hhyo/archery/releases/) 
 2. 按照配置文件的说明修改相关配置：[修改配置](https://github.com/hhyo/archery/wiki/部署#修改配置)

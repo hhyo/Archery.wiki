@@ -24,7 +24,7 @@ python3 manage.py makemigrations sql
 python3 manage.py migrate
 
 #数据初始化
-python manage.py dbshell<sql/fixtures/auth_group.sql
+python3 manage.py dbshell<sql/fixtures/auth_group.sql
 
 #创建管理用户
 python3 manage.py createsuperuser
