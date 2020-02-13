@@ -1,11 +1,12 @@
 # 实例管理
 ## 实例列表
-- 功能说明：
-    1. 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/MongoDB
-    2. 所有实例均支持查询功能，仅MySQL/MsSQL/Redis/Oracle/PostgreSQL支持上线功能，并且只有MySQL支持执行备份
-    3. 通过实例标签：支持上线、支持查询来控制实例是否在SQL上线/查询中显示
-- 相关配置：
-    1. 通过实例管理->实例列表维护实例信息
+### 功能说明
+1. 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/MongoDB
+2. 所有实例均支持查询功能，仅MySQL/MsSQL/Redis/Oracle/PostgreSQL支持上线功能，并且只有MySQL支持执行备份
+3. 通过实例标签：支持上线、支持查询来控制实例是否在SQL上线/查询中显示
+
+### 相关配置
+通过实例管理->实例列表维护实例信息
     
 ## 会话管理
 支持查看和批量终止会话、事物、锁信息
