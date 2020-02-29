@@ -4,6 +4,9 @@
 资源组是一堆资源对象的集合，与用户关联后用来隔离资源访问权限，可以根据项目组进行划分，目前资源组可关联的对象有用户、实例，不同资源组的对象隔离，组成员仅可以查看组关联对象的数据
 ### 相关配置
 在系统管理-资源组管理页面，进行资源组管理以及资源组关联对象管理，用户必须关联资源组才能访问对应实例等资源信息
+添加实例和用户时也可以批量关联资源组
+### 相关issue
+[#84](https://github.com/hhyo/Archery/issues/84)
     
 ## 权限组
 ### 功能说明
@@ -78,4 +81,4 @@
    AUTH_LDAP_BIND_DN = 'cn=xxx,dc=xxx,dc=com'
    AUTH_LDAP_BIND_PASSWORD = '123456'
  ```
-2. 修改相关设置项，设置中仅提供最简配置，具体可参考模块[django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)
+1. 设置中仅提供最简配置，具体可参考模块[django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)，可实现组关联等复杂操作
