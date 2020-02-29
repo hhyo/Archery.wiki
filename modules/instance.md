@@ -7,12 +7,13 @@
 ### 账号权限
 | 数据库 | 建议权限 | 说明 |
 | --- | --- | --- |
-| MySQL | SUPER、PROCESS、REPLICATION CLIENT、 REPLICATION SLAVE |  |
+| MySQL |  |  |
 | MsSQL |  |  |
 | Redis |  |  |
 | PostgreSQL |  |  |
 | Oracle |  |  |
 | MongoDB |  |  |
+
 ### 标签配置
 实例标签有两个默认数据：支持上线、支持查询
 关联支持上线标签的实例，才能在SQL上线中显示
