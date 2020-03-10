@@ -25,5 +25,6 @@ v1.4.5_v1.5.0.sql
 
 ### 注意事项
 1. 请阅读每个release版本的说明，部分版本升级会有额外注意事项
-2. v1.6.1之前JS文件没有做版本控制，所以如果当前版本涉及JS文件的修改，则需要清空浏览器缓存才可以正常使用
-3. v1.4.0中增加了新的app，django_q，在服务部署完成后需要执行`python3 manage.py migrate`初始化数据，v1.4.0以上的版本升级无需该操作
+2. v1.7.1版本升级统一了加密方式，请仔细阅读Release说明 [releases/tag/v1.7.1](https://github.com/hhyo/Archery/releases/tag/v1.7.1)    
+3. v1.6.1之前JS文件没有做版本控制，所以如果当前版本涉及JS文件的修改，则需要清空浏览器缓存才可以正常使用
+4. v1.4.0中增加了新的app，django_q，在服务部署完成后需要执行`python3 manage.py migrate`初始化数据，v1.4.0以上的版本升级无需该操作
