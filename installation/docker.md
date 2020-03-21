@@ -33,6 +33,7 @@ python3 manage.py dbshell<sql/fixtures/auth_group.sql
 
 # 创建管理用户
 python3 manage.py createsuperuser
+python3 manage.py dbshell<src/init_sql/mysql_slow_query_review.sql
 
 # 重启
 docker restart archery
