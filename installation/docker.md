@@ -12,10 +12,14 @@ curl -fsSL https://get.docker.com -o get-docker.sh | sudo sh
 sudo curl -L "https://github.com/docker/compose/releases/download/1.24.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 ```
-## 准备构建配置
-可参考：https://github.com/hhyo/Archery/tree/master/src/docker-compose     
-docker-compose.yml文件内的services可按照本身的运行环境来调整，比如说外部已经装好了mysql、redis、inception，就可以将对应的services删除，但是需要注意修改settings.py文件的相关配置，具体可以参考[修改配置](https://archerydms.com/installation/manual/#_5)
+
+## 准备运行配置
+具体可参考：[https://github.com/hhyo/Archery/tree/master/src/docker-compose  ](https://github.com/hhyo/Archery/tree/master/src/docker-compose)  
+
+docker-compose.yml文件内的services可按照本身的运行环境来调整，同时注意检查版本号是否正确，比如说外部已经装好了mysql、redis、inception，就可以将对应的services删除，但是需要注意修改settings.py文件的相关配置，具体可以参考[修改配置](https://archerydms.com/installation/manual/#_5)
+
 ## 启动
+下载 [Releases](https://github.com/hhyo/archery/releases/)文件，解压后进入docker-compose文件夹
 
 ```bash
 # 启动
