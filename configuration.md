@@ -61,6 +61,7 @@ goInception/Inception的备份库链接用户
 相关issues: https://github.com/hhyo/Archery/issues/145
 
 是否开启SQL查询脱敏的Inception检测，平台的SQL查询功能依靠[Inception的语法树打印](https://inception-document.readthedocs.io/zh_CN/latest/queryprint/#inception)来解析查询语句中包含的库、表、字段信息，从而进行数据脱敏
+
 * 开启QUERY_CHECK后，如果遇到Inception无法解析的语句，则会直接抛出错误信息，禁止查询
 * 关闭QUERY_CHECK后，如果遇到Inception无法解析的语句，系统不再进行数据脱敏，会有数据泄露的风险，请谨慎选择
 * 动态脱敏不支持的语法：嵌套子查询、部分非单字段函数，如`concat(phone,',')、max(id+num)`

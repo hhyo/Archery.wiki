@@ -11,6 +11,7 @@
 
 ### 启动
 下载 [Releases](https://github.com/hhyo/archery/releases/)文件，解压后进入docker-compose文件夹
+如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
 
 ```bash
 #启动

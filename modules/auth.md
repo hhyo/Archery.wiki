@@ -23,7 +23,6 @@
 | menu_sqlanalyze | 菜单 SQL分析 |  |
 | menu_query | 菜单 SQL查询 |  |
 | menu_sqlquery | 菜单 在线查询 |  |
-| menu_sqlquery | 菜单 在线查询 |  |
 | menu_queryapplylist | 菜单 权限管理 |  |
 | menu_sqloptimize | 菜单 SQL优化 |  |
 | menu_sqladvisor | 菜单 优化工具 |  |

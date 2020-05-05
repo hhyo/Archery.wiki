@@ -47,4 +47,7 @@ docker logs archery -f --tail=50
 ```
 
 ## 访问
-http://127.0.0.1:9123/
+http://127.0.0.1:9123
+
+## 启动后配置
+在启动后 Archery 有一些配置(如Inception , 资源组, 权限组等)需要按需配置, 请详细阅读 [配置项说明](https://archerydms.com/configuration/) , 按照自己的需要进行配置

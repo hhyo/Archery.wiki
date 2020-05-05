@@ -67,15 +67,16 @@ yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_
 
 #### 下载最新release包，安装依赖库
 Release版本见[Releases](https://github.com/hhyo/archery/releases/)
+如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
 ```bash
-wget "https://github.com/hhyo/archery/archive/v1.7.9.tar.gz"
-tar -xzvf v1.7.9.tar.gz
+wget "https://github.com/hhyo/archery/archive/v1.7.10.tar.gz"
+tar -xzvf v1.7.10.tar.gz
 
 # 安装系统依赖
 yum -y install gcc gcc-c++ python-devel mysql-devel openldap-devel unixODBC-devel gettext
 
 # 安装依赖库
-cd archery-1.7.9
+cd archery-1.7.10
 pip3 install -r requirements.txt -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 
 # 如果使用yum安装的python3，安装mysqlclient可能提示提示缺少Python.h，可安装
@@ -249,4 +250,4 @@ bash startup.sh
 http://127.0.0.1:9123/
 
 # 启动后配置
-在启动后 Archery 有一些配置(如Inception , 资源组, 权限组等)需要按需配置, 请详细阅读 [配置项说明](https://github.com/hhyo/Archery/wiki/%E9%85%8D%E7%BD%AE%E9%A1%B9%E8%AF%B4%E6%98%8E), 按照自己的需要进行配置。
+在启动后 Archery 有一些配置(如Inception , 资源组, 权限组等)需要按需配置, 请详细阅读 [配置项说明](https://archerydms.com/configuration/) , 按照自己的需要进行配置。
