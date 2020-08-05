@@ -201,3 +201,8 @@ location /static {
 
 需要安装 msodbc驱动，具体参加[官方文档](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017)
 
+### 配置SSH隧道后无法连接
+需要在supervisord.conf 文件中 ，修改并发方式为sync模式，如下所示：
+command=gunicorn -w 4 -k sync-b 127.0.0.1:8000 --timeout 600 archery.wsgi:application
+
+
