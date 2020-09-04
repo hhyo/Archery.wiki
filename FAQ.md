@@ -79,6 +79,10 @@ inception无法连接备份库
 - 这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
 而这个操作需要super权限，所以会有这个错误提示
 
+#### SQL上线报错：Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT privilege(s) for this operation (sql: SHOW MASTER STATUS;). Execute: 无法获取master binlog信息
+原因是archery上去连接每个实例的账户需要同时授予Replication Client和Replication Slave权限，缺一不可，或者给Super权限。
+
+
 #### 工单状态一直是执行中
 1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`
 2. 使用`python manage.py qmonitor`确认qcluster的运行状态
