@@ -77,3 +77,13 @@ http://127.0.0.1:9123/
 #### 设置默认资源组和默认权限组
 可在系统配置中进行修改，详见 [配置项说明](https://archerydms.com/configuration/)  
 设置默认资源组和默认权限组，新用户第一次登录时会自动关联，可避免用户登录后出现403（未授权）的问题
+
+#### 关于mongodb的查询和审核
+- mongodb的查询放弃redash查询重新支持原生的查询语法，目前【在线查询】时支持的方法为：查询计划按钮、db.col.find().explain()、db.col.getIndexes()、db.col.find().count()、db.col.aggregate()等，能基本满足日常查询需求
+- mongodb查询结果返回美化，以表格的形式显示更直观，点每行的+可以美化json的格式显示单行结果，同时支持查询结果字段排序
+- mongodb查询结果返回的字段是检测第一条和最后一条数据中所有的字段为基准，如果要精确查询指定字段，请在查询的时候投影相关字段
+- mongodb的审核使用mongo的命令执行，所以需要自行下载mongo，并配置环境变量
+- mongodb审核在创建索引时必须使用backup:true
+- mongodb审核影响行数没有做提前检测，默认为0
+- mongodb审核不支持对带.的文档名做操作：如system.roles、system.version
+- mongodb审核内容中是对需要配对的字符{}[]()是简单判断左右字符个数是否相等，如果有包含以下：{key:"value_{_"} 或{key:"value("} 或{key:"value]"}等情况会报语法错误
