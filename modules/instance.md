@@ -1,8 +1,8 @@
 # 实例管理
 ## 实例列表
 ### 功能说明
-- 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/
-- 所有实例均支持查询功能，仅MySQL/MsSQL/Redis/Oracle/PostgreSQL支持上线功能，并且只有MySQL支持执行备份
+- 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/MongoDB
+- 所有实例均支持查询功能
 
 ### 账号权限
 | 数据库 | 建议权限 | 说明 |

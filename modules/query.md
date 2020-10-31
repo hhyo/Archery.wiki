@@ -17,7 +17,21 @@
 
 MySQL查询的权限控制依赖goInception的语法树打印，数据脱敏依赖Inception的语法树打印，需要完善相关配置
 
-### mongodb的查询
+### 常见问题
+- 管理员查询正常，普通用户查询提示错误（goInception配置等）
+管理员查询不会做权限校验，所以不会使用到goInception解析
+- MySQL 查询不支持 limit offset  [#739](https://github.com/hhyo/Archery/issues/739)
+- 管理员如何突破默认5000的查询限制 [#875](https://github.com/hhyo/Archery/issues/875)
+- 普通用户如何加大查询数量限制
+![-w1282](images/16041316792004.jpg)
+
+### MySQL
+- 权限校验
+依赖goInception解析查询语句，部分复杂语句可能会解析失败，相关issue：[#861](https://github.com/hhyo/Archery/issues/861) [#864](https://github.com/hhyo/Archery/issues/864)
+- 脱敏查询
+依赖Inception解析查询的select字段信息，可通过相关issue查看不支持的场景: [#145](https://github.com/hhyo/Archery/issues/145)、[#12](https://github.com/hhyo/inception/issues/12)
+
+### MongoDB
 - mongodb的查询放弃redash查询重新支持原生的查询语法，目前【在线查询】时支持的方法为：查询计划按钮、db.col.find().explain()、db.col.getIndexes()、db.col.find().count()、db.col.aggregate()等，能基本满足日常查询需求
 - mongodb查询结果返回美化，以表格的形式显示更直观，点每行首的+可以美化json的格式显示单行结果，同时支持查询结果字段排序
 - mongodb查询结果返回的字段是检测第一条和最后一条数据中所有的字段为基准，如果要精确显示所有字段，请在查询的时候投影相关字段
@@ -35,9 +49,9 @@ MySQL查询的权限控制依赖goInception的语法树打印，数据脱敏依�
 | query_all_instances | 可查询所有实例 | 拥有所有实例所有数据的查询权限，无需再次申请 |
 | query_resource_group_instance | 可查询所在资源组内的所有实例 | 拥有所在资源组实例所有数据的查询权限，无需再次申请 |
 
-
 ### 相关配置
 参考：[系统配置项](https://archerydms.com/configuration/#sql_1)
+
 1. 实例需要关联查询标签才能在查询功能中展示    
 2. QUERY_CHECK配置项    
 3. 在其他配置管理-全部后台数据中配置脱敏字段和规则    
@@ -53,7 +67,7 @@ MySQL查询的权限控制依赖goInception的语法树打印，数据脱敏依�
  
 
 ## 权限管理
-查询权限管理和SQL上线一样使用工作流控制审批流程，管理员可以自主配置每个组的审批流程，    用户提交申请、审批结束后才可以进行SQL查询    
+查询权限管理和SQL上线一样使用工作流控制审批流程，管理员可以自主配置每个组的审批流程，用户提交申请、审批结束后才可以进行SQL查询    
 同时管理员在权限管理页面还可以直接编辑、删除当前用户已拥有的查询权限    
    
 ## 数据字典
