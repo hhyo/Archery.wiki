@@ -83,11 +83,11 @@ inception无法连接备份库
 原因是archery上去连接每个实例的账户需要同时授予Replication Client和Replication Slave权限，缺一不可，或者给Super权限。
 
 
-#### 工单状态一直是执行中
+#### 工单状态一直是排队中
 1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`
-2. 使用`python manage.py qmonitor`确认qcluster的运行状态
-3. 检查日志是否有执行报错的信息
-5. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
+2. 访问debug接口查看系统django_q运行情况 [debug](https://demo.archerydms.com/api/debug)
+3. 使用`python manage.py qmonitor`确认qcluster的运行状态
+4. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
 
 ## 回滚报错
 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字

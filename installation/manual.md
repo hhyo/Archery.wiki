@@ -69,14 +69,14 @@ yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_
 Release版本见[Releases](https://github.com/hhyo/archery/releases/)
 如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
 ```bash
-wget "https://github.com/hhyo/archery/archive/v1.7.13.tar.gz"
-tar -xzvf v1.7.13.tar.gz
+wget "https://github.com/hhyo/archery/archive/v1.8.0.tar.gz"
+tar -xzvf v1.8.0.tar.gz
 
 # 安装系统依赖
 yum -y install gcc gcc-c++ python-devel mysql-devel openldap-devel unixODBC-devel gettext
 
 # 安装依赖库
-cd archery-1.7.13
+cd archery-1.8.0
 pip3 install -r requirements.txt -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 
 # 如果使用yum安装的python3，安装mysqlclient可能提示提示缺少Python.h，可安装
