@@ -35,6 +35,7 @@ MySQL查询的权限控制依赖goInception的语法树打印，数据脱敏依�
 - mongodb的查询放弃redash查询重新支持原生的查询语法，目前【在线查询】时支持的方法为：查询计划按钮、db.col.find().explain()、db.col.getIndexes()、db.col.find().count()、db.col.aggregate()等，能基本满足日常查询需求
 - mongodb查询结果返回美化，以表格的形式显示更直观，点每行首的+可以美化json的格式显示单行结果，同时支持查询结果字段排序
 - mongodb查询结果返回的字段是检测第一条和最后一条数据中所有的字段为基准，如果要精确显示所有字段，请在查询的时候投影相关字段
+- mongodb正则查询只支持$regex的方式查询：db.audioinfos.find({"fileName":{ $regex: "^C002"}})
 
 ### 依赖权限
 | 权限CODE | 权限名称 | 权限说明 |
