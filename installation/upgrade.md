@@ -46,3 +46,4 @@ v1.4.5_v1.5.0.sql
 3. v1.7.1 版本升级统一了加密方式, 请仔细阅读 Release 说明 [releases/tag/v1.7.1](https://github.com/hhyo/Archery/releases/tag/v1.7.1)    
 4. v1.6.1 之前 JS 文件没有做版本控制, 所以如果当前版本涉及 JS 文件的修改, 则需要清空浏览器缓存才可以正常使用
 5. v1.4.0 中增加了新的 app, django_q, 在服务部署完成后需要执行 `python3 manage.py migrate` 初始化数据, v1.4.0 以上的版本升级无需该操作
+6. v1.8.2 注意docker-compse.yml文件中，镜像的tag号需要调整为v1.8.2或者lastest，之前tag号，没有字母v
