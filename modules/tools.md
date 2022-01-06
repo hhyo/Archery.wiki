@@ -58,6 +58,32 @@
 ```
 - 在系统管理-配置项管理中修改BINLOG2SQL为程序路径，路径需要完整到py文件，docker部署的请修改为'/opt/archery/src/plugins/binlog2sql/binlog2sql.py'
 
+## My2SQL
+### 功能说明
+功能类似于Binlog2SQL，通过多线程以更高的性能快速解析binlog。支持回滚、去除主键、去db前缀及分表输出文件等多种解析模式，并拥有完备的过滤筛选项；支持异步获取文件，并且通知执行结果，[项目地址](https://github.com/liuhr/my2sql)
+
+### 依赖权限
+| 权限CODE | 权限名称 | 权限说明 |
+| --- | --- | --- |
+| menu_my2sql | 菜单 My2SQL | 该权限包括菜单和操作权限 |
+
+### 安装配置
+- 安装My2SQL，以centos为例，docker镜像已包含 
+
+```
+   方法1.手动编译
+   yum -y install golang
+   mkdir -p /root/go/src
+   cd /root/go/src
+   git clone https://github.com/liuhr/my2sql.git && cd my2sql/
+   go build .
+
+   方法2.下载已编译二进制文件
+   wget https://raw.githubusercontent.com/liuhr/my2sql/master/releases/centOS_release_7.x/my2sql -O my2sql \
+   chmod a+x my2sql
+```
+- 在系统管理-配置项管理中修改MY2SQL为程序路径，docker部署的请修改为'/opt/archery/src/plugins/my2sql'
+
 ## SchemaSync
 ### 功能说明
 对比不同数据库的Schema信息，输出修改语句和回滚语句，SchemaSync不仅限于表结构，它可以处理的对象还有：视图、事件、存储过程、函数、触发器、外键，[项目地址](https://github.com/hhyo/SchemaSync)
