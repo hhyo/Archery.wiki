@@ -32,6 +32,7 @@
   - [工具插件](tools)
       - [PTArchiver](https://github.com/hhyo/archery/wiki/tools#ptarchiver)
       - [Binlog2SQL](https://github.com/hhyo/archery/wiki/tools#binlog2sql)
+      - [My2SQL](https://github.com/hhyo/archery/wiki/tools#my2sql)
       - [SchemaSync](https://github.com/hhyo/archery/wiki/tools#schemasync)
   - [云数据库](cloud)
       - [RDS管理](https://github.com/hhyo/archery/wiki/cloud#阿里云rds管理)
