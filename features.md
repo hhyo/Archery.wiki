@@ -6,8 +6,11 @@
 | MsSQL | √ | × | √ | × | × | × | × | × | × | × |
 | Redis | √ | × | √ | × | × | × | × | × | × | × |
 | PgSQL | √ | × | √ | × | × | × | × | × | × | × |
-| Oracle | √ | × | √ | × | × | × | × | × | × | × |
-| MongoDB | √ | × | × | × | × | × | × | × | × | × |
+| Oracle | √ | √ | √ | √ | × | × | × | × | × | × |
+| MongoDB | √ | √ | √ | × | × | × | × | × | × | × |
+| Phoenix | √ | × | √ | × | × | × | × | × | × | × |
+| ODPS | √ | × | × | × | × | × | × | × | × | × |
+| ClickHouse | √ | × | × | × | × | × | × | × | × | × |
 
 ## SQL审核
 #### MySQL实例
@@ -29,8 +32,13 @@
 * MySQL 表级授权、脱敏查询
 * MsSQL 库级授权、脱敏查询
 * Redis 库级授权
-* PostgreSQL 库级授权
-* Oracle 库级授权
+* PostgreSQL 库级授权、脱敏查询
+* Oracle 库级授权、脱敏查询
+* MongoDB 库级授权
+* Phoenix 库级授权
+* ODPS 库级授权
+* ClickHouse 库级授权
+
 
 #### 授权管理
 * 工作流控制SQL查询授权，支持库表级别的权限限制，以及授权时间，查询结果集的限制
@@ -65,6 +73,8 @@
 支持使用pt-archiver归档MySQL数据，支持直接添加配置和由用户申请归档
 #### Binlog2SQL
 将Binlog2SQL模块可视化，从MySQL binlog解析出你要的SQL
+#### My2SQL
+My2SQL可视化，更高效地解析MySQL binlog，快速回滚
 #### SchemaSync
 对比不同数据库的Schema信息，输出修改语句和回滚语句，SchemaSync不仅限于表结构，它可以处理的对象还有：视图、事件、存储过程、函数、触发器、外键
 ## 资源（项目）组 
