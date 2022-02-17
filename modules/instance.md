@@ -1,7 +1,7 @@
 # 实例管理
 ## 实例列表
 ### 功能说明
-- 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/MongoDB
+- 实例类型分为主库/从库，支持的数据库类型为MySQL/MsSQL/Redis/PostgreSQL/Oracle/MongoDB/Phoenix/ODPS/ClickHouse
 - 所有实例均支持查询功能
 
 ### 账号权限
