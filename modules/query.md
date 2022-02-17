@@ -14,6 +14,9 @@
 | PgSQL | select | 库级 | × |  |
 | Oracle | select、with、explain | 库级 | √（匹配所有列） |  | 
 | MongoDB | find | 库级 | × |  |
+| Phoenix | select、explain | 库级 | × |  |
+| ODPS | select | 库级 | × |  |
+| ClickHouse | select、explain | 库级 | × |  |
 
 MySQL查询的权限控制依赖goInception的语法树打印，数据脱敏依赖Inception的语法树打印，需要完善相关配置
 
