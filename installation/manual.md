@@ -5,7 +5,7 @@ Centos7可以参考[Dockerfile-base](https://github.com/hhyo/archery/blob/master
 #### 编译安装
 ```bash
 # 安装依赖
-yum install wget gcc make zlib-devel openssl openssl-devel 
+yum install wget gcc make zlib-devel openssl openssl-devel bzip2 bzip2-devel
 wget "https://www.python.org/ftp/python/3.6.5/Python-3.6.5.tar.xz" 
 tar -xvJf Python-3.6.5.tar.xz 
 # 编译
