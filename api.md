@@ -41,7 +41,7 @@ REST_FRAMEWORK = {
 }
 ```
 
-## 获取/刷新/校验token
+## 获取·刷新·校验token
 Archery API鉴权使用[JSON Web Token (JWT)](https://jwt.io/introduction)<br/><br/>
 
 使用Archery账号获取access token和refresh token
