@@ -66,6 +66,11 @@ curl \
   -H "Content-Type: application/json" \
   -d '{"refresh":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY1MjU5ODA3OCwiaWF0IjoxNjUwMDA2MDc4LCJqdGkiOiIwMjM3MjA5ZTBiY2U0ZThmYjI1MTI3ZTU3NDU3NDZjMSIsInVzZXJfaWQiOjI1fQ.iQZP1-lvtgV84KmwI-eq5WyhMI4Yj9jLiVO1QpyFXWc"}' \
   http://archeryhost:9123/api/token/refresh/
+
+Responses:
+{
+    "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjUzNDQ2NzQ5LCJqdGkiOiI0MjdiZDY3ZWVkZDA0NjliOWIwMDhkMGEyZTMyN2U2YSIsImlhdCI6MTY1MDAwNjA3OCwidXNlcl9pZCI6MjV9.97os81Ph9cBLs1kmKmFjV5hzSnAQ-HaL-rok5dJAy4M"
+}
 ```
 
 校验token有效性
@@ -94,4 +99,38 @@ curl \
   -X GET \
   -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjUyNTk4MDc4LCJpYXQiOjE2NTAwMDYwNzgsImp0aSI6IjYwMTBjYzNlMmI4NjQxNjA4MWFmMzEyNzdhYjQ0M2RmIiwidXNlcl9pZCI6MjV9.el6V4MbJmJZF_rclDwrOEbi1rpMcCVAmRAPfmPeflwU" \
   http://archeryhost:9123/api/v1/instance/
+
+Responses:
+{
+    "count": 12,
+    "next": "http://archeryhost:9123/api/v1/instance/?page=2",
+    "previous": null,
+    "results": [
+        {
+            "id": 1,
+            "instance_name": "192.168.233.111 - 测试",
+            "type": "master",
+            "db_type": "mysql",
+            "mode": "",
+            "host": "192.168.233.111",
+            "port": 3306,
+            "user": "archery",
+            "db_name": "db_test",
+            "charset": "utf8mb4",
+            "service_name": null,
+            "sid": null,
+            "create_time": "2022-03-28T10:50:26.161812",
+            "update_time": "2022-04-12T15:28:26.287502",
+            "tunnel": null,
+            "resource_group": [
+                1
+            ],
+            "instance_tag": [
+                1,
+                2
+            ]
+        },
+        ...
+    ]
+}
 ```
