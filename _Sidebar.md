@@ -43,6 +43,7 @@
   - [SQL优化](https://github.com/hhyo/archery/wiki/configuration#sql优化)
   - [通知](https://github.com/hhyo/archery/wiki/configuration#通知)
   - [其他配置](https://github.com/hhyo/archery/wiki/configuration#其他配置)
+- [REST API](api)
 - [开发者指南](development)
 - [FAQ](faq)
   - [SQL上线相关](https://github.com/hhyo/archery/wiki/faq#sql上线相关)
