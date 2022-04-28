@@ -137,3 +137,5 @@ BINLOG2SQL调用路径，用于实现binlog2sql解析的功能，docker镜像内
 账户登录失败几次锁账户
 ##### SIGN_UP_ENABLED
 是否开启注册功能，关闭后将无法自主注册用户
+##### WATERMARK_ENABLED
+是否开启水印功能
