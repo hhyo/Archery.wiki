@@ -2,7 +2,7 @@ REST API
 ======================
 Archery现已支持REST API ([#1475](https://github.com/hhyo/Archery/pull/1475))<br/><br/>
 目前支持的接口：
-* 用户/用户组/资源组CRUD
+* 用户/用户组/资源组CRUD、用户认证校验
 * 实例CRUD/实例资源
 * SQL上线工单清单/SQL检查/提交SQL上线工单/待审核清单/审核工单/执行工单/工单日志
 
@@ -10,7 +10,11 @@ Archery现已支持REST API ([#1475](https://github.com/hhyo/Archery/pull/1475))
 访问项目：https://demo.archerydms.com/api/swagger/ <br/><br/>
 ![image](https://user-images.githubusercontent.com/33473924/164159403-880ef89e-19ef-408d-ad6a-bc8c904aaf46.png)<br/><br/>
 API调试页面：<br/><br/>
-![image](https://user-images.githubusercontent.com/33473924/164163983-ad116a09-f41b-4bc8-8e70-675a3e3d74ae.png)
+![image](https://user-images.githubusercontent.com/33473924/164163983-ad116a09-f41b-4bc8-8e70-675a3e3d74ae.png)<br/><br/>
+redoc：
+https://demo.archerydms.com/api/redoc/<br/><br/>
+![image](https://user-images.githubusercontent.com/33473924/167234454-abc7710a-6c93-482b-9824-046dd3b9dce5.png)
+
 
 ## 配置
 配置API_USER_WHITELIST，将API账号添加至白名单<br/>
