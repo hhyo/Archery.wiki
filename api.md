@@ -1,6 +1,6 @@
 REST API
 ======================
-Archery现已支持REST API ([#1475](https://github.com/hhyo/Archery/pull/1475))<br/><br/>
+Archery从[Release v1.8.4](https://github.com/hhyo/Archery/releases/tag/v1.8.4)开始支持REST API ([#1475](https://github.com/hhyo/Archery/pull/1475))<br/><br/>
 目前支持的接口：
 * 用户/用户组/资源组CRUD、用户认证校验
 * 实例CRUD/实例资源
