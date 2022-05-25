@@ -231,4 +231,16 @@ location /static {
 
 command=gunicorn -w 4 -k sync-b 127.0.0.1:8000 --timeout 600 archery.wsgi:application
 
+### 用户丢失2FA凭证无法登陆系统，需要重置该用户的2FA配置
+管理员可以登录的情况：
+管理员登陆管理后台，进入SQL-->2FA配置，删除用户对应的那条2FA配置信息即可
+
+管理员无法登陆的情况：
+```
+python3 manage.py shell
+from sql.models import TwoFactorAuthConfig
+from sql.models import Users
+user = Users.objects.get(username='admin')
+TwoFactorAuthConfig.objects.filter(user=user).delete()
+```
 
