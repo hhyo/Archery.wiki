@@ -239,8 +239,6 @@ command=gunicorn -w 4 -k sync-b 127.0.0.1:8000 --timeout 600 archery.wsgi:applic
 ```
 python3 manage.py shell
 from sql.models import TwoFactorAuthConfig
-from sql.models import Users
-user = Users.objects.get(username='admin')
-TwoFactorAuthConfig.objects.filter(user=user).delete()
+TwoFactorAuthConfig.objects.filter(user__username='admin').delete()
 ```
 
