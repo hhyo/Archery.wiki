@@ -44,14 +44,18 @@ sys
 相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
 - 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-#### SQL上线执行语句失败，提示需要SUPER权限
+### SQL上线工单执行提示需要SUPER权限
 相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
 - 这个问题的根本原因是，如果binlog格式不为ROW，goInception会尝`set binlog_format=row`，而这个操作需要super权限，所以会有这个错误提示
 
-#### SQL上线报错：Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT privilege(s) for this operation (sql: SHOW MASTER STATUS;). Execute: 无法获取master binlog信息
+### SQL上线执行提示无法获取master binlog信息
+
+```
+Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT privilege(s) for this operation (sql: SHOW MASTER STATUS;). Execute: 无法获取master binlog信息
+```
 原因是archery上去连接每个实例的账户需要同时授予Replication Client和Replication Slave权限，缺一不可，或者给Super权限。
 
-#### 工单状态一直是排队中
+### 工单状态一直是排队中
 1. 检查日志记录确认是否正常启动了django_q服务，日志文件为`logs/qcluster.log`
 2. 访问debug接口查看系统django_q运行情况 [debug](https://demo.archerydms.com/api/debug)
 3. 使用`python manage.py qmonitor`确认qcluster的运行状态
@@ -60,8 +64,10 @@ sys
 
 ## 回滚报错
 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
-- 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
+
+错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
 ![-w1338](images/15528931832496.jpg)
+
 1. 使用前先完整阅读[goInception](https://hanchuanchuan.github.io/goInception/)和[Inception](https://inception-document.readthedocs.io/)项目文档
 2. 检查系统配置里面inception备份库的相关配置
 3. 检查inception配置文件inc.cnf里面的inception_remote_相关配置
