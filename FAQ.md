@@ -44,11 +44,11 @@ sys
 相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
 - 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-### SQL上线工单执行提示需要SUPER权限
+### 执行提示需要SUPER权限
 相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
 - 这个问题的根本原因是，如果binlog格式不为ROW，goInception会尝`set binlog_format=row`，而这个操作需要super权限，所以会有这个错误提示
 
-### SQL上线执行提示无法获取master binlog信息
+### 执行提示无法获取master binlog信息
 
 ```
 Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT privilege(s) for this operation (sql: SHOW MASTER STATUS;). Execute: 无法获取master binlog信息
@@ -62,7 +62,7 @@ Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT
 4. 确认是否存在任务回调失败的记录：[django_q/failure](https://demo.archerydms.com/admin/django_q/failure/)
 5. 检查archery数据库中max_allowed_packet参数，如果工单内容过大，可能导致回调写入失败
 
-## 回滚报错
+### 查看回滚语句报错
 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
 
 错误信息一般如下所示，或者显示备份数据库不存在，请按照以下checklist逐一排查
@@ -175,11 +175,6 @@ done
 则脚本内的hostname就应该为`hostname="mysql:3306"`
 2. 检查慢日志收集表mysql_slow_query_review_history是否存在记录，并且hostname_max是否和实例配置的host:port一致
 
-### 采用goinception后添加json类型字段报错
-```
-* 报错如下：报错不允许使用json类型(列'xxx')
-* 解决方法：在goincepiton的配置文件config.toml 添加enable_json_type=true
-```
 ## 其他
 ### 页面样式显示异常
 通常显示如下
