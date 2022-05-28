@@ -13,9 +13,8 @@ docker logs archery -f --tail=10
 ```
 
 ## SQL上线相关
-MySQL审核、执行、备份基于Inception/goInception实现，建议使用SQL审核前先完整阅读对应项目文档，Inception目前已停止维护，遇到问题可先切换到goInception，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
+MySQL审核、执行、备份基oInception实现，建议使用SQL审核前先完整阅读对应项目文档，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
 - [goInception使用规范及说明文档](https://hanchuanchuan.github.io/goInception/)
-- [Inception使用规范及说明文档](https://inception-document.readthedocs.io/)
 
 ### 无法选择资源组、实例
 - 资源组必须关联实例    
@@ -45,49 +44,19 @@ sys
 相关issue: [#84](https://github.com/hhyo/Archery/issues/84) [#287](https://github.com/hhyo/Archery/issues/287)
 - 审核人只能审核自己所在资源组的数据，所以审核人必须要关联工单的资源组
 
-### MySQL检测报错
-以下错误均出现在Inception中，切换到goInception和避免所有问题
-
-#### Must start as begin statement 
-或者提示`TypeError: '<' not supported between instances of 'NoneType' and 'int'`
-Inception版本不正确导致出现兼容问题，可以按照下列方法修改，或者直接使用推荐版本：https://github.com/hhyo/inception
-```
-#修改venv4archer/lib/python3.6/site-packages/MySQLdb/connections.py
-def show_warnings(self):
-"""Return detailed information about warnings as a
-sequence of tuples of (Level, Code, Message). This
-is only supported in MySQL-4.1 and up. If your server
-is an earlier version, an empty sequence is returned."""
-if self._server_version[0] is None: return () #增加一行，解决语法SQL语法错误时弹出的报错信息
-if self._server_version < (4,1): return ()
-self.query("SHOW WARNINGS")
-r = self.store_result()
-warnings = r.fetch_row(0)
-return warnings
-```
-#### The backup dbname is too long
-主库配置的连接信息过长，Inception生成备份时需要依靠连接信息创建备份数据库，可使用ip或者cname别名缩短连接名信息
-#### invalid source infomation
-inception用来审核的账号，密码不能包含*，同时用户和端口不能为空
-#### Incorrect database name ''**
-inception检查不支持子查询
-#### Invalid remote backup information**
-inception无法连接备份库
-
 #### SQL上线执行语句失败，提示需要SUPER权限
 相关issue: [#129](https://github.com/hhyo/Archery/issues/129)
-- 这个问题的根本原因是，如果binlog格式不为ROW，Inception/goInception会尝`set binlog_format=row`,
-而这个操作需要super权限，所以会有这个错误提示
+- 这个问题的根本原因是，如果binlog格式不为ROW，goInception会尝`set binlog_format=row`，而这个操作需要super权限，所以会有这个错误提示
 
 #### SQL上线报错：Execute: Access denied; you need (at least one of) the SUPER, REPLICATION CLIENT privilege(s) for this operation (sql: SHOW MASTER STATUS;). Execute: 无法获取master binlog信息
 原因是archery上去连接每个实例的账户需要同时授予Replication Client和Replication Slave权限，缺一不可，或者给Super权限。
 
-
 #### 工单状态一直是排队中
-1. 检查日志记录确认是否正常启动了Django-Q服务，日志文件为`logs/qcluster.log`
+1. 检查日志记录确认是否正常启动了django_q服务，日志文件为`logs/qcluster.log`
 2. 访问debug接口查看系统django_q运行情况 [debug](https://demo.archerydms.com/api/debug)
 3. 使用`python manage.py qmonitor`确认qcluster的运行状态
-4. 登录inception，使用`inception get processlist;`确认语句执行状态，部分场景下可能出现备份耗时过长
+4. 确认是否存在任务回调失败的记录：[django_q/failure](https://demo.archerydms.com/admin/django_q/failure/)
+5. 检查archery数据库中max_allowed_packet参数，如果工单内容过大，可能导致回调写入失败
 
 ## 回滚报错
 相关issue: [#309](https://github.com/hhyo/Archery/issues/309)  可在issue搜索回滚、备份关键字
@@ -114,6 +83,7 @@ inception无法连接备份库
 ### 申请查询权限选择资源组后不显示实例信息
 - 在线查询仅显示关联了【支持查询】标签的实例，并且用户所在资源组需要关联该实例
 - 建议单独创建一个只读账号，来区分上线实例和查询实例
+
 ### MySQL查询提示无法校验查询语句权限，请联系管理员
 从v1.7.3开始，使用goInception来解析语句，进行表权限校验，注意检查goInception的连接以及goInception对查询实例的连接
 
