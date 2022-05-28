@@ -1,39 +1,27 @@
 # 系统配置
 ![-w1342](images/15529177917926.jpg)
-## Inception配置
-##### INCEPTION
-是否启用Inception替换goInception，开启后需要配置Inception的连接信息，备份库的配置地址可复用，将会使用Inception来替代goInception对MySQL进行审核和执行
+## goInception配置
 ##### GO_INCEPTION_HOST
 goInception的连接地址，用于MySQL审核执行，docker-compose启动的请配置为容器名，比如goinception，参考文档：https://github.com/hanchuanchuan/goInception
+
 ##### GO_INCEPTION_PORT
 goInception的连接端口，默认4000
-##### INCEPTION_HOST 
-Inception连接HOST，用于SQL查询语法解析，docker-compose启动的请配置为容器名，比如inception，参考文档 
- ：https://github.com/hhyo/inception   
-##### INCEPTION_PORT
-Inception连接端口，即Inception配置文件inc.cnf内的port
-##### REMOTE_BACKUP_HOST
-goInception/Inception的备份库链接HOST，用于页面展示回滚语句
-- goInception和配置文件config.toml内的[backup_host](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L66)保持一致
-- Inception和配置文件inc.cnf内的[inception_remote_backup_host](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/inc.cnf#L9)保持一致，具体说明可参考[Inception 备份功能说明](https://inception-document.readthedocs.io/zh_CN/latest/backup/)
 
-##### REMOTE_BACKUP_PORT
-goInception/Inception的备份库链接端口
-- goInception和配置文件config.toml内的[backup_port](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L67)保持一致
-- Inception和配置文件inc.cnf内的[inception_remote_backup_port](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/inc.cnf#L9)保持一致
+##### BACKUP_HOST
+goInception的备份库链接HOST，用于页面展示回滚语句，和goInception配置文件config.toml内的[backup_host](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L66)保持一致
 
-##### REMOTE_BACKUP_USER
-goInception/Inception的备份库链接用户
-- goInception和配置文件config.toml内的[backup_user](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L68)保持一致 
-- Inception和配置文件inc.cnf内的[inception_remote_system_user](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/inc.cnf#L9)保持一致   
+##### BACKUP_PORT
+goInception的备份库链接端口，和goInception和配置文件config.toml内的[backup_port](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L67)保持一致
+
+##### BACKUP_USER
+goInception/Inception的备份库链接用户，和goInception和配置文件config.toml内的[backup_user](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L68)保持一致 
+
 ```
 -- 建议赋予用户权限
 GRANT SELECT, INSERT, CREATE ON *.* TO 'inception_bak'
 ```
-##### REMOTE_BACKUP_PASSWORD
-goInception/Inception的备份库链接用户
-- goInception和配置文件config.toml内的[backup_password](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L69)保持一致
-- Inception和配置文件inc.cnf内的[inception_remote_system_password](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/inc.cnf#L9)保持一致
+##### BACKUP_PASSWORD
+goInception的备份库链接用户，和goInception和配置文件config.toml内的[backup_password](https://github.com/hhyo/Archery/blob/master/src/docker-compose/inception/config.toml#L69)保持一致
 
 **需要注意的是，该配置信息，仅仅用于archery从备份库查询回滚语句使用，该配置信息不会被goInception服务使用，goInception连接备份库使用的数据库连接信息应在其自身的config.toml中配置。**
 
@@ -74,8 +62,10 @@ goInception/Inception的备份库链接用户
 ![-w1338](images/15528897578840.jpg)
 * 关闭QUERY_CHECK后执行不支持语句
 ![-w1329](images/15528903610952.jpg)
+
 ##### MAX_EXECUTION_TIME
 在线查询超时时间阈值，单位秒，默认60，超时的语句会被终止并返回提示信息，目前仅支持MySQL
+
 ##### ADMIN_QUERY_LIMIT
 超级管理员的查询限制行数，超级管理员查询数据时不做权限校验，仅由该参数设置最大行数
 
