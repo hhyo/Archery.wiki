@@ -80,4 +80,15 @@
    AUTH_LDAP_BIND_DN = 'cn=xxx,dc=xxx,dc=com'
    AUTH_LDAP_BIND_PASSWORD = '123456'
  ```
-1. 设置中仅提供最简配置，具体可参考模块[django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)，可实现组关联等复杂操作
+2. ldap中自动不能唯一或者查询出现问题
+```
+后端可能有的报错
+django.db.utils.IntegrityError: (1062, "Duplicate entry '姓名' for key 'sql_users.username'")`
+
+建议改成sAMAccountName来注册
+AUTH_LDAP_USER_ATTR_MAP = { # key为archery.sql_users字段名，value为ldap中字段名，用户同步信息
+"username": "sAMAccountName",
+"display": "displayname",
+"email": "mail"
+```
+3. 设置中仅提供最简配置，具体可参考模块[django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)，可实现组关联等复杂操作
