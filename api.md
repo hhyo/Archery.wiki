@@ -54,7 +54,7 @@ curl \
   -X POST \
   -H "Content-Type: application/json" \
   -d '{"username": "archery_api_user", "password": "archery_api_user_password"}' \
-  http://archeryhost:9123/api/token/
+  http://archeryhost:9123/api/auth/token/
 
 Responses:
 {
@@ -69,7 +69,7 @@ curl \
   -X POST \
   -H "Content-Type: application/json" \
   -d '{"refresh":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY1MjU5ODA3OCwiaWF0IjoxNjUwMDA2MDc4LCJqdGkiOiIwMjM3MjA5ZTBiY2U0ZThmYjI1MTI3ZTU3NDU3NDZjMSIsInVzZXJfaWQiOjI1fQ.iQZP1-lvtgV84KmwI-eq5WyhMI4Yj9jLiVO1QpyFXWc"}' \
-  http://archeryhost:9123/api/token/refresh/
+  http://archeryhost:9123/api/auth/token/refresh/
 
 Responses:
 {
@@ -83,7 +83,7 @@ curl \
   -X POST \
   -H "Content-Type: application/json" \
   -d '{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY1MjU5ODA3OCwiaWF0IjoxNjUwMDA2MDc4LCJqdGkiOiIwMjM3MjA5ZTBiY2U0ZThmYjI1MTI3ZTU3NDU3NDZjMSIsInVzZXJfaWQiOjI1fQ.iQZP1-lvtgV84KmwI-eq5WyhMI4Yj9jLiVO1QpyFXWc"}' \
-  http://archeryhost:9123/api/token/verify/
+  http://archeryhost:9123/api/auth/token/verify/
 
 Responses:
 valid:
