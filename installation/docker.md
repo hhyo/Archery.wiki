@@ -57,26 +57,26 @@ http://127.0.0.1:9123
 ### 步骤
 
 1. 准备nginx证书
-可尝试打开freessl.cn探索。
+请自行准备
 
-2. 上传证书
-目录自定义。
+2. 上传证书<br/>
+目录自定义。<br/>
 比如：docker-compse目录下，创建nginx/cert目录。
 
-3. 修改nginx配置
+3. 修改nginx配置<br/>
 增加443端口监听，并将http重定向至https端口。
 
 4. django配置settings.py
 
 5. 重新运行archery容器
 
-6. 验证
+6. 验证<br/>
 注意：要清除cookie缓存。
 
 ### 示例
 
-第1/2步省略
-测试是在内网使用，没有域名，使用了私网ip，自签名证书。
+> 第1/2步省略<br/>
+> 测试是在内网使用，没有域名，使用了私网ip，自签名证书。
 
 3. 修改nginx配置
 
@@ -127,7 +127,7 @@ server{
 }
 ```
 
-4. django配置settings.py
+4. django配置settings.py<br/>
 增加如下安全配置项：
 ```
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -144,7 +144,7 @@ CORS_ORIGIN_WHITELIST = (
 )
 ```
 
-5. 重新运行archery容器
+5. 重新运行archery容器<br/>
 新建一个yml配置，单独重建archery容器：
 ```
 version: '3'
@@ -178,5 +178,5 @@ networks:
     external: true
 ```
 
-6. 验证
+6. 验证<br/>
 重建archery容器后，清除浏览器cookie缓存验证。
