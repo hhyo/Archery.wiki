@@ -1,4 +1,6 @@
 # 快速开始
+![dashboard](images/dashboard.png)
+
 ## [在线体验](https://demo.archerydms.com)
 
 | 账号 | 密码 |
