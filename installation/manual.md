@@ -2,14 +2,17 @@
 Centos7可以参考[Dockerfile-base](https://github.com/hhyo/archery/blob/master/src/docker/Dockerfile-base)和Dockerfile，相当于详细的安装步骤，以下安装步骤同样以Centos7为例
 ## 安装
 ### 安装Python和virtualenv
+
+从1.9.0版本开始，将不再支持python3.7及以下版本，手动安装也将使用3.9版本作为样例，移除yum安装方式
+
 #### 编译安装
 ```bash
 # 安装依赖
-yum install wget gcc make zlib-devel openssl openssl-devel bzip2 bzip2-devel
-wget "https://www.python.org/ftp/python/3.6.5/Python-3.6.5.tar.xz" 
-tar -xvJf Python-3.6.5.tar.xz 
+yum install libffi-devel wget gcc make zlib-devel openssl openssl-devel ncurses-devel openldap-devel gettext bzip2-devel xz-devel
+wget "https://www.python.org/ftp/python/3.9.10/Python-3.9.10.tar.xz" 
+tar -xvJf Python-3.9.10.tar.xz 
 # 编译
-cd Python-3.6.5 
+cd Python-3.9.10 
 ./configure prefix=/usr/local/python3 
 make && make install 
 ln -fs /usr/local/python3/bin/python3 /usr/bin/python3 
@@ -17,15 +20,6 @@ ln -fs /usr/local/python3/bin/pip3 /usr/bin/pip3
 # virtualenv
 pip3 install virtualenv -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 ln -fs /usr/local/python3/bin/virtualenv /usr/bin/virtualenv 
-```
-#### yum安装
-```bash
-# 安装EPEL源
-yum install epel-release 
-# 安装python36、pip36
-yum install python36 python36-pip
-# virtualenv
-pip3.6 install virtualenv -i https://mirrors.ustc.edu.cn/pypi/web/simple/ 
 ```
 
 ### 安装Archery
@@ -69,8 +63,8 @@ yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_
 Release版本见[Releases](https://github.com/hhyo/archery/releases/)
 如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
 ```bash
-wget "https://github.com/hhyo/archery/archive/v1.8.0.tar.gz"
-tar -xzvf v1.8.0.tar.gz
+wget "https://github.com/hhyo/archery/archive/v1.8.5.tar.gz"
+tar -xzvf v1.8.5.tar.gz
 
 # 安装系统依赖
 yum -y install gcc gcc-c++ python-devel mysql-devel openldap-devel unixODBC-devel gettext
@@ -85,15 +79,11 @@ yum -y install python36-devel
 ```
 
 ### 安装Inception(MySQL审核、查询校验和数据脱敏)
-- goInception: https://github.com/hanchuanchuan/goInception     
-项目默认使用goInception做MySQL审核和执行，目前Inception已经停止维护，推荐切换到goInception
-- Inception: https://github.com/hhyo/inception     
-MySQL查询数据脱敏依赖Inception，需要使用脱敏功能的必须安装和配置
+项目地址：https://github.com/hanchuanchuan/goInception     
 
 ### 准备MySQL、Redis实例
-- MySQL推荐版本>=5.6
+- MySQL推荐版本>=5.7
 - Redis提供任务队列和缓存
-- MongoDB为Themis使用(已经在v1.7.0版本移除，如果需要请下载v1.7.0之前的版本)
 
 ## 修改配置
 ```bash
@@ -135,7 +125,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 ```
 #### MySQL配置
-建议MySQL版本5.6以上
+建议MySQL版本5.7以上
 ```python
 DATABASES = {
     'default': {

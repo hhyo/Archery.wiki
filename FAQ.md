@@ -1,7 +1,6 @@
-# FAQ
-- 若遇到无法解决的问题，请查看相关日志，保存截图信息，提交[Issue](https://github.com/hhyo/archery/issues)，issue中请贴文本日志    
+# FAQ    
 - 请先进行[Issue](https://github.com/hhyo/archery/issues)搜索，或许就可以解决你的问题
-- 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本，其他分支都是非稳定版本，不受支持    
+- 请使用最新的[Releases](https://github.com/hhyo/archery/releases/)版本，其他分支都是非稳定版本，不受支持   
 
 ## 错误日志地址
 ```bash
@@ -13,7 +12,7 @@ docker logs archery -f --tail=10
 ```
 
 ## SQL上线相关
-MySQL审核、执行、备份基oInception实现，建议使用SQL审核前先完整阅读对应项目文档，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
+MySQL审核、执行、备份基goInception实现，建议使用SQL审核前先完整阅读对应项目文档，如仍无法满足需求，可给goInception项目提交issue，作者反馈及时
 - [goInception使用规范及说明文档](https://hanchuanchuan.github.io/goInception/)
 
 ### 无法选择资源组、实例
