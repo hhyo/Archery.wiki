@@ -37,7 +37,7 @@
   - [云数据库](cloud)
       - [RDS管理](https://github.com/hhyo/archery/wiki/cloud#阿里云rds管理)
 - [配置项说明](configuration)
-  - [inception配置](https://github.com/hhyo/archery/wiki/configuration#inception配置)
+  - [goInception配置](https://github.com/hhyo/archery/wiki/configuration#goInception配置)
   - [SQL上线](https://github.com/hhyo/archery/wiki/configuration#sql上线)
   - [SQL查询](https://github.com/hhyo/archery/wiki/configuration#sql查询)
   - [SQL优化](https://github.com/hhyo/archery/wiki/configuration#sql优化)
