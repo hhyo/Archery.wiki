@@ -231,3 +231,6 @@ django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'archery_xxx.xx
 ```
 3. 若有这个错误，则说明是域名不合规，上述示例是Django域名不支持下划线，将下划线(_)替换成横杠(-)后就好了，具体请参考
 https://github.com/django/django/blob/0b8a0296bfd30748f08021834e95cdae241686e8/django/http/request.py#L28
+
+### my2sql解析无结果
+经测试，archery 连接 mysql 的密码中如果存在美元符($)，则 my2sql 会无法解析结果，且无任何报错推出，解决方案就是修改密码，将美元符($)干掉即可。
