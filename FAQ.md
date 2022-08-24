@@ -201,6 +201,14 @@ location /static {
 
 command=gunicorn -w 4 -k sync-b 127.0.0.1:8000 --timeout 600 archery.wsgi:application
 
+docker部署的话，执行如下命令即可，[issue详情](https://github.com/hhyo/Archery/issues/1362)：
+```
+docker exec -it archery bash
+sed -i 's#return "127.0.0.1", self.server.local_bind_port#return "archery", self.server.local_bind_port#g' /opt/archery/sql/utils/ssh_tunnel.py
+exit 
+docker restart archery 
+```
+
 ### 用户丢失2FA凭证无法登陆系统，需要重置该用户的2FA配置
 管理员可以登录的情况：
 管理员登陆管理后台，进入SQL-->2FA配置，删除用户对应的那条2FA配置信息即可
@@ -212,3 +220,14 @@ from sql.models import TwoFactorAuthConfig
 TwoFactorAuthConfig.objects.filter(user__username='admin').delete()
 ```
 
+### 前端添加负载均衡，配置域名后，无法使用
+1. 检查日志
+```
+docker logs -f --tail=10 archery
+```
+2. 查看是否发现如下错误：
+```
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'archery_xxx.xxxang.com:9123'. The domain name provided is not valid according to RFC 1034/1035.
+```
+3. 若有这个错误，则说明是域名不合规，上述示例是Django域名不支持下划线，将下划线(_)替换成横杠(-)后就好了，具体请参考
+https://github.com/django/django/blob/0b8a0296bfd30748f08021834e95cdae241686e8/django/http/request.py#L28
