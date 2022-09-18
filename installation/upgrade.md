@@ -30,14 +30,16 @@ v1.4.5_v1.5.0.sql
     python manage.py dbshell < src/init_sql/v1.4.3_v1.4.5.sql
     python manage.py dbshell < src/init_sql/v1.4.5_v1.5.0.sql
     ```
-5. 使用 `docker-compose -f docker-compose.yml restart` 重新启动服务
+5. 应用数据库变更 `python manage.py migrate`
+6. 使用 `docker-compose -f docker-compose.yml restart` 重新启动服务
 
 ### 手动部署
 
 1. 下载对应 Release 版本的压缩包: [Releases](https://github.com/hhyo/archery/releases/) 
 2. 按照配置文件的说明修改相关配置: [修改配置](https://archerydms.com/installation/manual/#_5)
 3. 重新安装依赖, 以免存在依赖变更`pip install -r requirements.txt`
-4. 重新启动服务: [启动](https://github.com/hhyo/archery/wiki/部署#启动-1)
+4. 应用数据库变更 `python manage.py migrate`
+5. 重新启动服务: [启动](https://github.com/hhyo/archery/wiki/部署#启动-1)
 
 ## 注意事项
 
