@@ -39,24 +39,6 @@
 - 立即归档    
 管理用户可以手动触发归档，该动作仅执行一次
     
-    
-## Binlog2SQL
-### 功能说明
-将Binlog2SQL模块可视化，从MySQL binlog解析出你要的SQL。根据不同选项，你可以得到原始SQL、回滚SQL、去除主键的INSERT SQL等，支持异步获取文件，并且通知执行结果，[项目地址](https://github.com/danfengcao/binlog2sql)
-
-### 依赖权限
-| 权限CODE | 权限名称 | 权限说明 |
-| --- | --- | --- |
-| menu_binlog2sql | 菜单 Binlog2SQL | 该权限包括菜单和操作权限 |
-
-### 安装配置
-- 安装Binlog2SQL，以centos为例，docker镜像已包含 
-
-```
-   git clone https://github.com/danfengcao/binlog2sql.git && cd binlog2sql
-   pip install -r requirements.txt
-```
-- 在系统管理-配置项管理中修改BINLOG2SQL为程序路径，路径需要完整到py文件，docker部署的请修改为'/opt/archery/src/plugins/binlog2sql/binlog2sql.py'
 
 ## My2SQL
 ### 功能说明
