@@ -54,3 +54,6 @@ configMap:
 3. `helm install --upgrade archery douban/archery -f my-values.yaml` 安装 helm chart
 4. 使用在 values 内定义的 ingress 网址访问网站, 使用 values 内的超级管理员账号登录.
 
+### 删除 archery
+1. 删除 chart `helm -n archery uninstall archery`
+2. 删除 namespace `kubectl delete ns archery`
