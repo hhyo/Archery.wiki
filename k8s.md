@@ -2,10 +2,13 @@
 
 目前仅支持 helm chart 的方式部署, 欢迎贡献其他部署方式
 
+本文档是从 archery chart readme 中摘录而来, 如有条件请直接阅读 archery chart 的 [readme](https://github.com/douban/charts/tree/master/charts/archery)
+
 ### 安装 helm
 参考 [helm文档](https://helm.sh/docs/intro/install/) 安装 helm 最新版, 右上角可切换语言
 
 ### 安装 archery chart
+
 1. `helm repo add douban https://douban.github.io/charts/` 将 helm chart 增加至 repo
 2. `kubectl create ns archery` 新建 ns
 3. 定制 `my-values.yaml` 下面是一个范例, 完整的values 及说明请参考 : https://github.com/douban/charts/blob/master/charts/archery/values.yaml 
