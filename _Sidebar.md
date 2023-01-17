@@ -2,6 +2,7 @@
 - [功能清单](features)
 - [部署/升级](docker)
   - [Docker部署](https://github.com/hhyo/archery/wiki/docker)
+  - [[Kubernetes部署|k8s]]
   - [手动部署](https://github.com/hhyo/archery/wiki/manual)
   - [升级说明](https://github.com/hhyo/archery/wiki/upgrade)
 - [功能模块介绍](modules)
