@@ -59,6 +59,14 @@ sudo yum install unixODBC-devel
 yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_64/getPackage/oracle-instantclient19.3-basiclite-19.3.0.0.0-1.x86_64.rpm
 ```
 
+#### 安装MongoDB驱动(需要使用MongoDB的按需安装)
+```bash
+wget -c https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel70-3.6.20.tgz
+tar -xvf mongodb-linux-x86_64-rhel70-3.6.20.tgz
+\cp -f mongodb-linux-x86_64-rhel70-3.6.20/bin/mongo /usr/bin/mongo
+
+```
+
 #### 下载最新release包，安装依赖库
 Release版本见[Releases](https://github.com/hhyo/archery/releases/)
 如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
