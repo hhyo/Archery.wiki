@@ -63,7 +63,7 @@ yum install http://yum.oracle.com/repo/OracleLinux/OL7/oracle/instantclient/x86_
 ```bash
 wget -c https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel70-3.6.20.tgz
 tar -xvf mongodb-linux-x86_64-rhel70-3.6.20.tgz
-\cp -f mongodb-linux-x86_64-rhel70-3.6.20/bin/mongo /usr/bin/mongo
+\cp -f mongodb-linux-x86_64-rhel70-3.6.20/bin/mongo /usr/bin/
 
 ```
 
