@@ -95,12 +95,12 @@ AUTH_LDAP_USER_ATTR_MAP = { # key为archery.sql_users字段名，value为ldap中
 
 以下是一个实际使用配置，测试已通过
 版本 1.9.1
-ldap 结构如图
+## # ldap 目录结构如图
 ![image](https://user-images.githubusercontent.com/6263244/236143610-92787426-c223-4400-82c2-5a9808ddaecc.png)
-本地 .env 文件配置如下
+## 本地 .env 文件配置如下
 /opt/Archery/src/docker-compose/.env
 ![image](https://user-images.githubusercontent.com/6263244/236144430-8ddf5297-74b8-4b17-b54c-6a5cc714b480.png)
-报错参考
+## 报错参考
 ![image](https://user-images.githubusercontent.com/6263244/236144589-57251492-0472-466d-89b6-842425e16fa8.png)
-搜索路径为默认的 xxx ，这个要自己加
+## 搜索路径为默认的 xxx ，这个要自己加
 
