@@ -39,6 +39,6 @@ class GenericWebhookNotifier(Notifier): # 继承基础的 Notifier
 │   ├── __init__.py
 │   ├── my.py
 ```
-覆盖 settings.py 内的配置, 在 ENABLED_NOTIFIERS 里加上你新增的 notifier `private.my:MySecretNotifier`, 这样 archery 就会在工单流转时自动调用你的 notifier 了
+最后设置环境变量`ENABLED_NOTIFIERS`, 设置为 `xxxx,private.my:MySecretNotifier`, 前面可以加上系统自带的一些 notifier , 比如 `sql.notify:DingdingWebhookNotifier`, 这样 archery 就会在工单流转时自动调用你的 notifier 了
 
 如果你想分享你的 Notifier, 欢迎提交 pr
