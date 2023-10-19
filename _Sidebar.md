@@ -50,6 +50,7 @@
   - [获取·刷新·校验token](https://github.com/hhyo/archery/wiki/api#获取·刷新·校验token)
   - [请求业务接口](https://github.com/hhyo/archery/wiki/api#请求业务接口)
 - [开发者指南](development)
+  - [通知模块](https://github.com/hhyo/Archery/wiki/notifier)
 - [FAQ](faq)
   - [SQL上线相关](https://github.com/hhyo/archery/wiki/faq#sql上线相关)
   - [SQL查询相关](https://github.com/hhyo/archery/wiki/faq#sql查询相关)
