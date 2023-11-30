@@ -15,9 +15,12 @@
 下载 [Releases](https://github.com/hhyo/archery/releases/)文件，解压后进入docker-compose文件夹
 如果网络受限可访问码云地址: [gitee](https://gitee.com/rtttte/Archery/releases)
 
+打开 docker-compose.yml 在 service.archery.image 区域确认你所需要的镜像版本，如果你使用私有镜像，此处应填私有镜像地址 
+
+
 ```bash
 #启动
-docker-compose -f docker-compose.yml up -d
+docker compose -f docker-compose.yml up -d
 
 #表结构初始化
 docker exec -ti archery /bin/bash
