@@ -1,5 +1,23 @@
 # SQL审核
 ## SQL上线
+
+### Grant授权（写在使用前）
+#### 第一分部：goInception
+
+为避免出现如下access denied问题，需提前为各数据库进行grant操作
+![](https://user-images.githubusercontent.com/29939806/92212498-9e983f80-eec4-11ea-864f-cd463015185e.png)
+```sql
+-- 针对goInception - 用于备份库回滚，建议赋予用户权限
+-- 这里的`inception_bak`指的是goinception中的BACKUP_USER用户名
+GRANT SELECT, INSERT, CREATE ON *.* TO 'inception_bak'@'archery所在主机ip'
+```
+在提交完工单后，会新增两个库， 表名还有$$特殊符号的$$inception_backup_information$$，如下：
+![](https://user-images.githubusercontent.com/29939806/92212593-c687a300-eec4-11ea-85de-09767128219a.png)
+
+#### 第二部分：各实例数据库授权
+```sql
+GRANT REPLICATION CLIENT, REPLICATION SLAVE, SUPER, ON *.* TO '用户名'@'archery所在主机ip'
+```
 ### 功能说明
 MySQL支持比较完整的SQL审核功能，且依赖Inception/goInception工具，oracle、mongodb支持部分审核规则，其他数据库仅支持语句切分和执行，不做审核
 
