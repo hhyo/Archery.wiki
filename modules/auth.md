@@ -75,32 +75,51 @@
 对接LDAP认证，无需添加账号即可使用平台功能，开启LDAP后，会在每次登录时同步LDAP用户信息至审核平台
 ### 相关配置
 1. 修改配置文件并添加管理员
- ```
+```
    ENABLE_LDAP=True
    AUTH_LDAP_BIND_DN = 'cn=xxx,dc=xxx,dc=com'
    AUTH_LDAP_BIND_PASSWORD = '123456'
- ```
-2. ldap中自动不能唯一或者查询出现问题
 ```
+2. ldap中自动不能唯一或者查询出现问题
+
 后端可能有的报错
 django.db.utils.IntegrityError: (1062, "Duplicate entry '姓名' for key 'sql_users.username'")`
 
 建议改成sAMAccountName来注册
-AUTH_LDAP_USER_ATTR_MAP = { # key为archery.sql_users字段名，value为ldap中字段名，用户同步信息
+> key为archery.sql_users字段名，value为ldap中字段名，用户同步信息
+
+```
+AUTH_LDAP_USER_ATTR_MAP = {
 "username": "sAMAccountName",
 "display": "displayname",
 "email": "mail"
+}
 ```
 3. 设置中仅提供最简配置，具体可参考模块[django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap)，可实现组关联等复杂操作
 
 以下是一个实际使用配置，测试已通过
 版本 1.9.1
-## # ldap 目录结构如图
+- ldap 目录结构如图
 ![image](https://user-images.githubusercontent.com/6263244/236143610-92787426-c223-4400-82c2-5a9808ddaecc.png)
-## 本地 .env 文件配置如下
+- 本地 .env 文件配置如下
 /opt/Archery/src/docker-compose/.env
 ![image](https://user-images.githubusercontent.com/6263244/236144430-8ddf5297-74b8-4b17-b54c-6a5cc714b480.png)
-## 报错参考
+- 报错参考
 ![image](https://user-images.githubusercontent.com/6263244/236144589-57251492-0472-466d-89b6-842425e16fa8.png)
-## 搜索路径为默认的 xxx ，这个要自己加
+- 搜索路径为默认的 xxx ，这个要自己加
 
+4. 补充下这里的ldap配置部分，尽量在setting.py中有一份ldap配置，如下（测试版本：1.10.0）
+
+```
+# https://django-auth-ldap.readthedocs.io/en/latest/
+AUTH_LDAP_SERVER_URI='ldap://xxx:389'
+AUTH_LDAP_BIND_DN='cn=xx,dc=xx,dc=xx'
+AUTH_LDAP_BIND_PASSWORD='xx'
+AUTH_LDAP_USER_DN_TEMPLATE='uid=%(user)s,ou=people,dc=xx,dc=xx'
+AUTH_LDAP_ALWAYS_UPDATE_USER=True
+AUTH_LDAP_USER_ATTR_MAP = {
+    'username': 'cn',
+    'display': 'displayname',
+    'email': 'mail',
+}
+```
