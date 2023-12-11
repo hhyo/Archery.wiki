@@ -16,7 +16,9 @@ GRANT SELECT, INSERT, CREATE ON *.* TO 'inception_bak'@'archery所在主机ip'
 
 #### 第二部分：各实例数据库授权
 ```sql
-GRANT REPLICATION CLIENT, REPLICATION SLAVE, SUPER, ON *.* TO '用户名'@'archery所在主机ip'
+-- 关于需要SUPER权限的原因：https://github.com/hhyo/Archery/issues/129#issuecomment-483599093
+-- 在某些云实例中不支持赋权SUPER权限，但问题本质可能是因为不支持当前binlog_format
+GRANT REPLICATION CLIENT, REPLICATION SLAVE, SUPER ON *.* TO '用户名'@'archery所在主机ip'
 ```
 ### 功能说明
 MySQL支持比较完整的SQL审核功能，且依赖Inception/goInception工具，oracle、mongodb支持部分审核规则，其他数据库仅支持语句切分和执行，不做审核
