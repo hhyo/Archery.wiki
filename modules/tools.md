@@ -5,6 +5,13 @@
 
 ### 安装配置
 - 需要下载[percona-toolkit](https://www.percona.com/downloads/percona-toolkit/LATEST/)，安装在Archery部署机器上面
+  > 以docker部署方式举例
+    - 以docker方式部署，基础镜像默认是centos7
+    - 下载对应toolkit包：
+![企业微信截图_1702437865931](https://github.com/hhyo/Archery/assets/44340137/d58585d5-bc32-4912-b1ad-946266310769)
+    - 将下载好的rpm包放到archery容器内
+    - 执行解压命令，即可完成安装： `rpm2cpio percona-toolkit-3.5.5-1.el7.x86_64.rpm|cpio -div`
+
 - 在系统配置中配置设置数据归档申请审批流程
 - 在管理后台django_q/schedule增加schedule配置，用于定时归档，可配置多个schedule在不同的时间调度归档任务，配置的func设置为`sql.archiver.add_archive_task`，Args填写归档配置ID列表（不填写则默认调度所有配置），如[1,2]，schedule仅会获取审核通过+启用状态的配置
 - 暂时还没有归档状态的通知，可以自行写脚本查询相关表的数据
