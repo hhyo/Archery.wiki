@@ -39,8 +39,8 @@ python3 manage.py dbshell<src/init_sql/mysql_slow_query_review.sql
 # 创建管理用户
 python3 manage.py createsuperuser
 
-# 重启
-docker restart archery
+# 退出容器
+exit
 
 # 日志查看和问题排查
 docker logs archery -f --tail=50
