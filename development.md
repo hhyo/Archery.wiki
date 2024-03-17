@@ -1,4 +1,24 @@
 # 开发者指南
+## 基础开发环境
+开发需要 redis, mysql 作为基础, 可使用 docker 进行搭建, 或使用 mysql 提供的安装程序进行搭建, 预先创建一个 db archery, 并将连接串写进环境变量 
+
+```shell
+# 根目录下的 .env 文件
+DATABASE_URL="mysql://root:密码@127.0.0.1:3306/archery"
+```
+
+然后创建 migrations, 这样可以 django 可以帮你自己创建数据库
+
+最后 python manage.py runserver 即可开始运行和相关开发
+
+## 单元测试
+本项目使用 pytest 做单元测试, 可以先学习 pytest 相关知识, 或参考已有的单元测试, 相关链接如下:
+1. pytest https://docs.pytest.org/en/7.1.x/getting-started.html
+2. pytest-django https://pytest-django.readthedocs.io/
+
+在上面的基础环境搭建完成后, 你可以在根目录使用 `pytest` 命令运行单元测试 
+
+
 ## 数据库引擎
 为了兼容多种数据库资源, 我们引入了数据库引擎(``Engine``)的概念, 具体代码在 ``sql/engines/``目录下, 具体实现类似``java`` 的``Interface``, 基本思路如下:
 
