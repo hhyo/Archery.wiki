@@ -9,6 +9,17 @@ DATABASE_URL="mysql://root:密码@127.0.0.1:3306/archery"
 
 然后创建 migrations, 这样可以 django 可以帮你自己创建数据库
 
+```shell
+# migrations
+python manage.py makemigrations sql
+python manage.py makemigrations
+python manage.py migrate
+
+# 安装开发用的依赖
+
+pip install -r dev-requirements.txt
+```
+
 最后 python manage.py runserver 即可开始运行和相关开发
 
 ## 单元测试
