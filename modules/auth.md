@@ -123,3 +123,31 @@ AUTH_LDAP_USER_ATTR_MAP = {
     'email': 'mail',
 }
 ```
+5、补充针对AD域控的详细配置在这里，如下（测试版本：1.10.0）
+docker部署情况下,在setting.py文件中添加下面代码即可
+```
+# -*- coding: UTF-8 -*-
+
+
+# 在这里写配置可以覆盖 archery/settings.py 内的配置
+# DATABASES = {}
+ENABLE_LDAP = True
+if ENABLE_LDAP:
+    import ldap
+    from django_auth_ldap.config import LDAPSearch
+
+    AUTHENTICATION_BACKENDS = (
+        "django_auth_ldap.backend.LDAPBackend",  # 配置为先使用LDAP认证，如通过认证则不再使用后面的认证方式
+        "django.contrib.auth.backends.ModelBackend",  # django系统中手动创建的用户也可使用，优先级靠后。注意这2行的顺序
+    )
+    AUTH_LDAP_SERVER_URI = 'ldap://xxxxx:端口'
+    AUTH_LDAP_BIND_DN = 'cn=xxx,ou=xxxx,dc=xxx,dc=cn'
+    AUTH_LDAP_BIND_PASSWORD = 'xxxxxx'
+    AUTH_LDAP_USER_SEARCH = LDAPSearch('ou=xxxx,dc=xxxx,dc=cn',ldap.SCOPE_SUBTREE, '(sAMAccountName=%(user)s)')
+    AUTH_LDAP_ALWAYS_UPDATE_USER = True
+    AUTH_LDAP_USER_ATTR_MAP = {
+        'username': 'sAMAccountName',
+        'display': 'displayname',
+        'email': 'mail',
+    }
+```
