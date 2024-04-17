@@ -29,6 +29,7 @@ pip install -r dev-requirements.txt
 
 在上面的基础环境搭建完成后, 你可以在根目录使用 `pytest` 命令运行单元测试 
 
+在运行单元测试时，如果报错“Failed to open the referenced table 'auth_group'”，请在数据库中执行“set GLOBAL foreign_key_checks=0;” 即可解决。
 
 ## 数据库引擎
 为了兼容多种数据库资源, 我们引入了数据库引擎(``Engine``)的概念, 具体代码在 ``sql/engines/``目录下, 具体实现类似``java`` 的``Interface``, 基本思路如下:
@@ -108,6 +109,7 @@ class EngineBase:
 具体对象的定义不做详细叙述, 参见代码 https://github.com/hhyo/Archery/blob/master/sql/engines/models.py
 
 3. 在``get_engine``处增加入口 https://github.com/hhyo/Archery/blob/master/sql/engines/__init__.py#L74
+
 
 ### 如何接入不支持的数据库
 
