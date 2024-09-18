@@ -180,3 +180,43 @@ networks:
 
 6. 验证<br/>
 重建archery容器后，清除浏览器cookie缓存验证。
+
+
+## 配置SSL/TLS 方式二
+
+### 步骤
+
+1. 部署nginx，并配置证书。修改nginx配置。缺省部分自行补全。
+
+```
+server{
+    listen 443 ssl; #监听的端口
+	server_name archery.xxx.com;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_certificate /etc/nginx/cert/cert.crt; 		# 配置证书文件地址
+    ssl_certificate_key /etc/nginx/cert/cert.key; 	# 配置密钥文件地址
+	....
+	http2 on;
+	client_max_body_size 10m; 	#配置请求的body大小
+	
+    location / {
+      proxy_pass http://内网IP:9123;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-Host  $host:9123;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+    }
+	
+}
+```
+
+2. django配置settings.py
+增加如下配置项：
+```
+CSRF_TRUSTED_ORIGINS = ['https://archery.xxx.com']
+
+```
+
+3. 重新运行archery容器。验证域名访问。
