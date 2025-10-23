@@ -51,6 +51,10 @@ echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bashrc
 source ~/.bashrc
 # 安装ODBC依赖
 sudo yum install unixODBC-devel
+# 如果在pip install时出现mysqlclient报错，可以手动设置以下变量：
+echo 'export MYSQLCLIENT_CFLAGS=$(mysql_config --cflags)' >> ~/.bash_profile
+echo 'export MYSQLCLIENT_LDFLAGS=$(mysql_config --libs)' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 #### 安装ORACLE驱动(需要使用ORACLE的按需安装)
