@@ -32,7 +32,7 @@ v1.4.5_v1.5.0.sql
     python manage.py dbshell < src/init_sql/v1.4.5_v1.5.0.sql
     ```
 6. 应用数据库变更 `python manage.py migrate`
-7. 使用 `docker-compose -f docker-compose.yml restart` 重新启动服务
+7. 使用 `docker compose -f docker-compose.yml restart` 重新启动服务
 
 ### 手动部署
 
