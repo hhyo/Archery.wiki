@@ -151,3 +151,5 @@ if ENABLE_LDAP:
         'email': 'mail',
     }
 ```
+
+## OIDC
