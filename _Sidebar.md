@@ -10,6 +10,7 @@
       - [资源组](https://github.com/hhyo/archery/wiki/auth#资源组)
       - [权限组](https://github.com/hhyo/archery/wiki/auth#权限组)
       - [LDAP](https://github.com/hhyo/archery/wiki/auth#集成ldap)
+      - [OIDC](https://github.com/hhyo/archery/wiki/auth#OIDC)
   - [工作流](https://github.com/hhyo/archery/wiki/workflow)
   - [实例管理](instance)
       - [实例列表](https://github.com/hhyo/archery/wiki/instance#实例列表)
