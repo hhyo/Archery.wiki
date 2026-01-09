@@ -154,4 +154,19 @@ if ENABLE_LDAP:
 
 ## OIDC
 ### 啟用 OIDC
-啟用 OIDC 後，無需再 Archery 建立帳號，只要 OIDC 驗證成功後，就會自動創建 Archery 帳號
+Enable OIDC 後，無需再 Archery 建立帳號，只要 OIDC 驗證成功後，就會自動創建 Archery 帳號
+### Config .env file
+1. OIDC 設定
+```
+ENABLE_OIDC=True
+OIDC_RP_WELLKNOWN_URL=https://sso.example.com/.well-known/openid-configuration
+OIDC_RP_CLIENT_ID=xxxxxxxxxxxx
+OIDC_RP_CLIENT_SECRET=xxxxxxxxxxxxxxx
+OIDC_USER_ATTR_MAP=username=preferred_username,display=name,email=email
+```
+OIDC_USER_ATTR_MAP 有三個 attribute
+```
+username -> 登入 archery 創建帳號，最關鍵
+display -> 顯示名
+email -> 信箱
+```
