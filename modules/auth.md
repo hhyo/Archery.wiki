@@ -153,3 +153,5 @@ if ENABLE_LDAP:
 ```
 
 ## OIDC
+### 啟用 OIDC
+啟用 OIDC 後，無需再 Archery 建立帳號，只要 OIDC 驗證成功後，就會自動創建 Archery 帳號
