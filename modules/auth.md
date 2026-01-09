@@ -170,5 +170,6 @@ username -> 登入 archery 創建帳號，最關鍵
 display -> 顯示名
 email -> 信箱
 ```
-2. 如果 attribute 不匹配，會出現相關的 Log
+Missing OIDC fields: foo  
+請自行確認 attribute 的匹配
 <img width="3014" height="386" alt="530565515-00bbfaec-1357-4d9a-957f-478d9aa56070" src="https://github.com/user-attachments/assets/97c5bb0a-6dfd-43e9-8ec8-c0a345a8e829" />
