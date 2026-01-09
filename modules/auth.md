@@ -170,3 +170,5 @@ username -> 登入 archery 創建帳號，最關鍵
 display -> 顯示名
 email -> 信箱
 ```
+2. 如果 attribute 不匹配，會出現相關的 Log
+<img width="3014" height="386" alt="圖片" src="https://github.com/user-attachments/assets/2aa6ddd5-3d6c-408a-bae2-f65e7ad90bc9" />
