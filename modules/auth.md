@@ -180,7 +180,7 @@ OIDC_USER_ATTR_MAP=username=email,display=name,email=email
 透過更改 username=email，讓用戶以 email 作為帳號。
 ```
 
-### 相关 PR
+### 相關 PR
 [#3105](https://github.com/hhyo/Archery/pull/3105)
 
 2. 如果有錯誤，可以看 Log.  
