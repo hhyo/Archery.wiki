@@ -162,14 +162,24 @@ ENABLE_OIDC=True
 OIDC_RP_WELLKNOWN_URL=https://sso.example.com/.well-known/openid-configuration
 OIDC_RP_CLIENT_ID=xxxxxxxxxxxx
 OIDC_RP_CLIENT_SECRET=xxxxxxxxxxxxxxx
-OIDC_USER_ATTR_MAP=username=preferred_username,display=name,email=email
 ```
+當 ENABLE_OIDC=True，系統會帶入 default OIDC_USER_ATTR_MAP，無需在 .env 中設定
+
+OIDC_USER_ATTR_MAP=username=preferred_username,display=name,email=email
+
+如果要自定義 OIDC_USER_ATTR_MAP，請在 .env 中自行增加。
+
 OIDC_USER_ATTR_MAP 有三個 attribute
 ```
 username -> 登入 archery 創建帳號，最關鍵
 display -> 顯示名
 email -> 信箱
+
+e.g.
+OIDC_USER_ATTR_MAP=username=email,display=name,email=email
+透過更改 username=email，讓用戶以 email 作為帳號。
 ```
+
 2. 如果有錯誤，可以看 Log.  
 
 Missing OIDC fields: foo  
