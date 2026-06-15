@@ -14,7 +14,9 @@ sudo chmod +x /usr/local/bin/docker-compose
 ```
 
 ## 准备运行配置
-具体可参考：[https://github.com/hhyo/Archery/tree/master/src/docker-compose  ](https://github.com/hhyo/Archery/tree/master/src/docker-compose)  
+具体可参考：[https://github.com/hhyo/Archery/tree/master/src/docker-compose  ](https://github.com/hhyo/Archery/tree/master/src/docker-compose) 
+
+> 注意：这里必须要修改.env文件里的SECRET_KEY，长度大于等于32，否则会报错。 
 
 docker-compose.yml文件内的services可按照本身的运行环境来调整，同时注意检查版本号是否正确，比如说外部已经装好了mysql、redis、inception，就可以将对应的services删除，但是需要注意修改settings.py文件的相关配置，具体可以参考[修改配置](https://archerydms.com/installation/manual/#_5)
 
