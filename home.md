@@ -9,7 +9,9 @@
 
 ## 部署
 ### 准备运行配置
-具体可参考：[https://github.com/hhyo/Archery/tree/master/src/docker-compose  ](https://github.com/hhyo/Archery/tree/master/src/docker-compose)  
+具体可参考：[https://github.com/hhyo/Archery/tree/master/src/docker-compose  ](https://github.com/hhyo/Archery/tree/master/src/docker-compose) 
+
+> 注意：这里必须要修改.env文件里的SECRET_KEY配置，长度大于等于32，否则会报错 
 
 ### 启动
 下载 [Releases](https://github.com/hhyo/archery/releases/)文件，解压后进入docker-compose文件夹
